@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FraudShield AI - Analysis Result</title>
+
+    <!-- Result CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/result.css') }}">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+
+<body>
+
+<div class="page">
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header class="top-header">
+
+        <a href="{{ url_for('dashboard') }}"
+           class="brand">
+
+            <div class="brand-icon">
+
+                <i class="bi bi-shield-check"></i>
+
+            </div>
+
+            <div class="brand-text">
+
+                <h1>FraudShield AI</h1>
+
+                <span>Intelligent Banking Security</span>
+
+            </div>
+
+        </a>
+
+
+        <div class="header-status">
+
+            <span class="status-dot"></span>
+
+            Analysis Complete
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- PAGE TITLE -->
+
+        <section class="page-title">
+
+            <div class="title-icon">
+
+                <i class="bi bi-activity"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Transaction Analysis Result</h2>
+
+                <p>
+                    FraudShield AI has completed the transaction
+                    risk assessment.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             RESULT HERO
+             ===================================================== -->
+
+        <section class="result-card
+            {% if prediction == 'Fraud' %}
+                fraud
+            {% elif prediction == 'Review' %}
+                review
+            {% else %}
+                safe
+            {% endif %}
+        ">
+
+
+            <!-- RESULT ICON -->
+
+            <div class="result-icon">
+
+                {% if prediction == 'Fraud' %}
+
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+
+                {% elif prediction == 'Review' %}
+
+                    <i class="bi bi-exclamation-circle-fill"></i>
+
+                {% else %}
+
+                    <i class="bi bi-shield-check"></i>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- RESULT TEXT -->
+
+            <div class="result-text">
+
+                {% if prediction == 'Fraud' %}
+
+                    <span class="result-label">
+                        HIGH RISK DETECTED
+                    </span>
+
+                    <h1>
+                        Potential Fraud
+                    </h1>
+
+                    <p>
+                        This transaction contains several
+                        suspicious risk signals.
+                    </p>
+
+                {% elif prediction == 'Review' %}
+
+                    <span class="result-label">
+                        REVIEW REQUIRED
+                    </span>
+
+                    <h1>
+                        Suspicious Activity
+                    </h1>
+
+                    <p>
+                        This transaction requires additional
+                        verification.
+                    </p>
+
+                {% else %}
+
+                    <span class="result-label">
+                        LOW RISK
+                    </span>
+
+                    <h1>
+                        Transaction Appears Safe
+                    </h1>
+
+                    <p>
+                        No major suspicious patterns were detected.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- RISK SCORE -->
+
+            <div class="score-circle">
+
+                <div>
+
+                    <strong>
+                        {{ risk_score }}
+                    </strong>
+
+                    <span>
+                        / 100
+                    </span>
+
+                </div>
+
+                <small>
+                    Risk Score
+                </small>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             RISK METER
+             ===================================================== -->
+
+        <section class="risk-meter-card">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h3>
+
+                        <i class="bi bi-speedometer2"></i>
+
+                        AI Risk Meter
+
+                    </h3>
+
+                    <p>
+                        Overall transaction risk assessment
+                    </p>
+
+                </div>
+
+
+                <span class="risk-level">
+
+                    {{ risk_level }} Risk
+
+                </span>
+
+            </div>
+
+
+            <div class="meter">
+
+                <div
+                    class="meter-fill
+                    {% if prediction == 'Fraud' %}
+                        meter-fraud
+                    {% elif prediction == 'Review' %}
+                        meter-review
+                    {% else %}
+                        meter-safe
+                    {% endif %}"
+                    style="width: {{ risk_score }}%;">
+                </div>
+
+            </div>
+
+
+            <div class="meter-labels">
+
+                <span>Low Risk</span>
+
+                <span>Medium Risk</span>
+
+                <span>High Risk</span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             TRANSACTION DETAILS
+             ===================================================== -->
+
+        <section class="details-card">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h3>
+
+                        <i class="bi bi-receipt"></i>
+
+                        Transaction Details
+
+                    </h3>
+
+                    <p>
+                        Information submitted for analysis
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="details-grid">
+
+
+                <!-- TRANSACTION ID -->
+
+                <div class="detail">
+
+                    <span class="detail-label">
+                        Transaction ID
+                    </span>
+
+                    <strong>
+                        {{ transaction_id }}
+                    </strong>
+
+                </div>
+
+
+                <!-- CUSTOMER -->
+
+                <div class="detail">
+
+                    <span class="detail-label">
+                        Customer
+                    </span>
+
+                    <strong>
+                        {{ customer_name }}
+                    </strong>
+
+                </div>
+
+
+                <!-- AMOUNT -->
+
+                <div class="detail">
+
+                    <span class="detail-label">
+                        Amount
+                    </span>
+
+                    <strong class="amount">
+                        ₹{{ "%.2f"|format(amount) }}
+                    </strong>
+
+                </div>
+
+
+                <!-- TYPE -->
+
+                <div class="detail">
+
+                    <span class="detail-label">
+                        Transaction Type
+                    </span>
+
+                    <strong>
+                        {{ transaction_type }}
+                    </strong>
+
+                </div>
+
+
+                <!-- LOCATION -->
+
+                <div class="detail">
+
+                    <span class="detail-label">
+                        Location
+                    </span>
+
+                    <strong>
+                        {{ location }}
+                    </strong>
+
+                </div>
+
+
+                <!-- RISK LEVEL -->
+
+                <div class="detail">
+
+                    <span class="detail-label">
+                        Risk Level
+                    </span>
+
+                    <strong>
+                        {{ risk_level }}
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             AI REASONS
+             ===================================================== -->
+
+        <section class="reasons-card">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h3>
+
+                        <i class="bi bi-brain"></i>
+
+                        AI Detection Signals
+
+                    </h3>
+
+                    <p>
+                        Factors that influenced the risk assessment
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="reasons-list">
+
+                {% for reason in reasons %}
+
+                <div class="reason-item">
+
+                    <div class="reason-icon">
+
+                        <i class="bi bi-check2"></i>
+
+                    </div>
+
+                    <span>
+                        {{ reason }}
+                    </span>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             RECOMMENDATION
+             ===================================================== -->
+
+        <section class="recommendation-card
+            {% if prediction == 'Fraud' %}
+                recommendation-danger
+            {% elif prediction == 'Review' %}
+                recommendation-warning
+            {% else %}
+                recommendation-safe
+            {% endif %}
+        ">
+
+
+            <div class="recommendation-icon">
+
+                {% if prediction == 'Fraud' %}
+
+                    <i class="bi bi-shield-exclamation"></i>
+
+                {% elif prediction == 'Review' %}
+
+                    <i class="bi bi-shield-fill-exclamation"></i>
+
+                {% else %}
+
+                    <i class="bi bi-shield-check"></i>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="recommendation-content">
+
+                <h3>
+                    Security Recommendation
+                </h3>
+
+
+                {% if prediction == 'Fraud' %}
+
+                    <p>
+                        Consider temporarily holding the transaction
+                        and verifying the customer identity before
+                        allowing the payment to proceed.
+                    </p>
+
+                {% elif prediction == 'Review' %}
+
+                    <p>
+                        Additional verification is recommended.
+                        Review the transaction history and customer
+                        activity before approving the transaction.
+                    </p>
+
+                {% else %}
+
+                    <p>
+                        The transaction appears normal based on the
+                        available signals. Continue monitoring normal
+                        banking security controls.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             ACTION BUTTONS
+             ===================================================== -->
+
+        <div class="actions">
+
+
+            <a href="{{ url_for('analyze_page') }}"
+               class="btn btn-primary">
+
+                <i class="bi bi-arrow-repeat"></i>
+
+                Analyze Another
+
+            </a>
+
+
+            <a href="{{ url_for('transactions') }}"
+               class="btn btn-secondary">
+
+                <i class="bi bi-clock-history"></i>
+
+                Transaction History
+
+            </a>
+
+
+            <a href="{{ url_for('dashboard') }}"
+               class="btn btn-secondary">
+
+                <i class="bi bi-grid"></i>
+
+                Dashboard
+
+            </a>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer>
+
+        <p>
+
+            <i class="bi bi-shield-lock"></i>
+
+            FraudShield AI
+
+            <span>•</span>
+
+            Intelligent Banking Fraud Detection
+
+        </p>
+
+    </footer>
+
+
+</div>
+
+</body>
+
+</html>

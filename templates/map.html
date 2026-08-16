@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FraudShield AI - Transaction Map</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/map.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="bi bi-shield-lock-fill"></i>
+            </div>
+
+            <div>
+                <h1>FraudShield <span>AI</span></h1>
+                <small>Banking Intelligence</small>
+            </div>
+
+        </div>
+
+
+        <div class="ai-status">
+
+            <span class="status-dot"></span>
+
+            <div>
+                <strong>AI Engine Online</strong>
+                <small>Real-time monitoring</small>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="{{ url_for('dashboard') }}">
+                <i class="bi bi-grid-fill"></i>
+                Dashboard
+            </a>
+
+
+            <a href="{{ url_for('analyze_page') }}">
+                <i class="bi bi-shield-check"></i>
+                Analyze Transaction
+            </a>
+
+
+            <a href="{{ url_for('transactions') }}">
+                <i class="bi bi-arrow-left-right"></i>
+                Transactions
+            </a>
+
+
+            <a href="{{ url_for('alerts') }}">
+                <i class="bi bi-bell-fill"></i>
+                Fraud Alerts
+            </a>
+
+
+            <a href="{{ url_for('analytics') }}">
+                <i class="bi bi-bar-chart-fill"></i>
+                Analytics
+            </a>
+
+
+            <a href="{{ url_for('transaction_map') }}"
+               class="active">
+
+                <i class="bi bi-geo-alt-fill"></i>
+
+                Transaction Map
+
+            </a>
+
+
+            <a href="{{ url_for('assistant') }}">
+                <i class="bi bi-stars"></i>
+                AI Assistant
+            </a>
+
+
+            <a href="{{ url_for('profile') }}">
+                <i class="bi bi-person-circle"></i>
+                Profile
+            </a>
+
+        </nav>
+
+
+        <div class="logout-area">
+
+            <a href="{{ url_for('logout') }}">
+
+                <i class="bi bi-box-arrow-right"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <span class="eyebrow">
+                    FRAUD INTELLIGENCE CENTER
+                </span>
+
+                <h2>
+                    Transaction Map
+                </h2>
+
+                <p>
+                    Monitor transaction activity and risk across locations.
+                </p>
+
+            </div>
+
+
+            <a href="{{ url_for('analyze_page') }}"
+               class="analyze-button">
+
+                <i class="bi bi-plus-lg"></i>
+
+                New Analysis
+
+            </a>
+
+        </header>
+
+
+        <!-- =================================================
+             STATISTICS
+             ================================================= -->
+
+        <section class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+
+                    <i class="bi bi-database"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Total Transactions</span>
+
+                    <strong>
+                        {{ transactions|length }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon red">
+
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Fraud</span>
+
+                    <strong>
+                        {{
+                            transactions
+                            |selectattr("prediction", "equalto", "Fraud")
+                            |list
+                            |length
+                        }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+
+                    <i class="bi bi-shield-check"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Safe</span>
+
+                    <strong>
+                        {{
+                            transactions
+                            |selectattr("prediction", "equalto", "Safe")
+                            |list
+                            |length
+                        }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+
+                    <i class="bi bi-clock-history"></i>
+
+                </div>
+
+                <div>
+
+                    <span>Review</span>
+
+                    <strong>
+                        {{
+                            transactions
+                            |selectattr("prediction", "equalto", "Review")
+                            |list
+                            |length
+                        }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             MAP CARD
+             ================================================= -->
+
+        <section class="map-card">
+
+
+            <div class="map-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        LIVE LOCATION INTELLIGENCE
+                    </span>
+
+                    <h3>
+                        Transaction Activity Map
+                    </h3>
+
+                    <p>
+                        View analyzed transactions by location and risk level.
+                    </p>
+
+                </div>
+
+
+                <div class="map-legend">
+
+                    <span>
+                        <i class="legend-dot safe"></i>
+                        Safe
+                    </span>
+
+                    <span>
+                        <i class="legend-dot review"></i>
+                        Review
+                    </span>
+
+                    <span>
+                        <i class="legend-dot fraud"></i>
+                        Fraud
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div id="map"></div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             TRANSACTION LIST
+             ================================================= -->
+
+        <section class="transactions-card">
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="eyebrow">
+                        LOCATION RECORDS
+                    </span>
+
+                    <h3>
+                        Mapped Transactions
+                    </h3>
+
+                </div>
+
+                <span id="transactionCount">
+                    {{ transactions|length }} records
+                </span>
+
+            </div>
+
+
+            <div class="transaction-list"
+                 id="transactionList">
+
+
+                {% if transactions %}
+
+                    {% for transaction in transactions %}
+
+                    <div class="transaction-item">
+
+
+                        <div class="transaction-location-icon
+                            {% if transaction.prediction == 'Fraud' %}
+                                fraud
+                            {% elif transaction.prediction == 'Review' %}
+                                review
+                            {% else %}
+                                safe
+                            {% endif %}
+                        ">
+
+                            <i class="bi bi-geo-alt-fill"></i>
+
+                        </div>
+
+
+                        <div class="transaction-info">
+
+                            <strong>
+                                {{ transaction.transaction_id }}
+                            </strong>
+
+                            <span>
+                                {{ transaction.customer_name }}
+                            </span>
+
+                            <small>
+
+                                <i class="bi bi-geo-alt"></i>
+
+                                {{ transaction.location }}
+
+                            </small>
+
+                        </div>
+
+
+                        <div class="transaction-amount">
+
+                            <strong>
+                                ₹{{ "%.2f"|format(transaction.amount) }}
+                            </strong>
+
+                            {% if transaction.prediction == "Fraud" %}
+
+                            <span class="status fraud">
+                                Fraud
+                            </span>
+
+                            {% elif transaction.prediction == "Review" %}
+
+                            <span class="status review">
+                                Review
+                            </span>
+
+                            {% else %}
+
+                            <span class="status safe">
+                                Safe
+                            </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="risk-value">
+
+                            <strong>
+                                {{ transaction.risk_score }}%
+                            </strong>
+
+                            <small>
+                                {{ transaction.risk_level }}
+                            </small>
+
+                        </div>
+
+
+                    </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+
+                            <i class="bi bi-geo-alt"></i>
+
+                        </div>
+
+                        <h3>
+                            No transactions available
+                        </h3>
+
+                        <p>
+                            Analyze a transaction to display it on the map.
+                        </p>
+
+                        <a href="{{ url_for('analyze_page') }}"
+                           class="analyze-button">
+
+                            <i class="bi bi-shield-check"></i>
+
+                            Analyze Transaction
+
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             FOOTER
+             ================================================= -->
+
+        <footer>
+
+            <span>
+                FraudShield AI © 2026
+            </span>
+
+            <span>
+                SQLite Database Connected
+            </span>
+
+            <span class="online">
+
+                <span></span>
+
+                System Online
+
+            </span>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     LEAFLET JS
+     ===================================================== -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+<script>
+
+
+/* =========================================================
+   CREATE MAP
+   ========================================================= */
+
+const map = L.map("map").setView(
+    [20.5937, 78.9629],
+    5
+);
+
+
+/* =========================================================
+   OPEN STREET MAP
+   ========================================================= */
+
+L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
+    }
+).addTo(map);
+
+
+/* =========================================================
+   TRANSACTION DATA
+   ========================================================= */
+
+const transactions = [
+
+{% for transaction in transactions %}
+
+    {
+        id: "{{ transaction.transaction_id }}",
+        customer: "{{ transaction.customer_name }}",
+        amount: "{{ transaction.amount }}",
+        location: "{{ transaction.location }}",
+        risk: "{{ transaction.risk_score }}",
+        riskLevel: "{{ transaction.risk_level }}",
+        prediction: "{{ transaction.prediction }}"
+    },
+
+{% endfor %}
+
+];
+
+
+/* =========================================================
+   LOCATION COORDINATES
+   ========================================================= */
+
+const locations = {
+
+    "Chennai": [13.0827, 80.2707],
+
+    "Bangalore": [12.9716, 77.5946],
+
+    "Bengaluru": [12.9716, 77.5946],
+
+    "Mumbai": [19.0760, 72.8777],
+
+    "Delhi": [28.6139, 77.2090],
+
+    "New Delhi": [28.6139, 77.2090],
+
+    "Hyderabad": [17.3850, 78.4867],
+
+    "Kolkata": [22.5726, 88.3639],
+
+    "Pune": [18.5204, 73.8567],
+
+    "Coimbatore": [11.0168, 76.9558],
+
+    "Madurai": [9.9252, 78.1198],
+
+    "Trichy": [10.7905, 78.7047],
+
+    "Tiruchirappalli": [10.7905, 78.7047],
+
+    "Salem": [11.6643, 78.1460],
+
+    "Erode": [11.3410, 77.7172],
+
+    "Tiruppur": [11.1085, 77.3411],
+
+    "Thanjavur": [10.7870, 79.1378],
+
+    "Kerala": [10.8505, 76.2711],
+
+    "Tamil Nadu": [11.1271, 78.6569],
+
+    "India": [20.5937, 78.9629]
+
+};
+
+
+/* =========================================================
+   GET LOCATION
+   ========================================================= */
+
+function getCoordinates(location) {
+
+    if (!location) {
+
+        return null;
+
+    }
+
+    const cleanLocation =
+        location.trim();
+
+    if (locations[cleanLocation]) {
+
+        return locations[cleanLocation];
+
+    }
+
+
+    const lower =
+        cleanLocation.toLowerCase();
+
+
+    for (const key in locations) {
+
+        if (
+            key.toLowerCase()
+               .includes(lower) ||
+            lower.includes(
+                key.toLowerCase()
+            )
+        ) {
+
+            return locations[key];
+
+        }
+
+    }
+
+
+    return null;
+
+}
+
+
+/* =========================================================
+   MARKER COLORS
+   ========================================================= */
+
+function getMarkerColor(prediction) {
+
+    if (prediction === "Fraud") {
+
+        return "#ef4444";
+
+    }
+
+    if (prediction === "Review") {
+
+        return "#f59e0b";
+
+    }
+
+    return "#22c55e";
+
+}
+
+
+/* =========================================================
+   ADD MARKERS
+   ========================================================= */
+
+let markerCount = 0;
+
+
+transactions.forEach(function(transaction) {
+
+
+    const coordinates =
+        getCoordinates(
+            transaction.location
+        );
+
+
+    if (!coordinates) {
+
+        return;
+
+    }
+
+
+    const color =
+        getMarkerColor(
+            transaction.prediction
+        );
+
+
+    const marker =
+        L.circleMarker(
+            coordinates,
+            {
+
+                radius: 10,
+
+                fillColor: color,
+
+                color: "#ffffff",
+
+                weight: 3,
+
+                opacity: 1,
+
+                fillOpacity: 0.9
+
+            }
+        ).addTo(map);
+
+
+    marker.bindPopup(`
+
+        <div style="min-width:220px;">
+
+            <h3 style="margin-bottom:8px;">
+                ${transaction.id}
+            </h3>
+
+            <p>
+                <strong>Customer:</strong>
+                ${transaction.customer}
+            </p>
+
+            <p>
+                <strong>Amount:</strong>
+                ₹${transaction.amount}
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                ${transaction.location}
+            </p>
+
+            <p>
+                <strong>Risk Score:</strong>
+                ${transaction.risk}%
+            </p>
+
+            <p>
+                <strong>Risk Level:</strong>
+                ${transaction.riskLevel}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                ${transaction.prediction}
+            </p>
+
+        </div>
+
+    `);
+
+
+    markerCount++;
+
+
+});
+
+
+/* =========================================================
+   AUTO FIT MAP
+   ========================================================= */
+
+if (markerCount > 0) {
+
+    const group =
+        L.featureGroup(
+            map._layers
+                ? Object.values(map._layers)
+                    .filter(
+                        layer =>
+                            layer instanceof L.CircleMarker
+                    )
+                : []
+        );
+
+
+    if (group.getLayers().length > 0) {
+
+        map.fitBounds(
+            group.getBounds(),
+            {
+                padding: [40, 40]
+            }
+        );
+
+    }
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FraudShield AI | Dashboard</title>
+
+    <!-- Google Font -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Global CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <!-- Dashboard CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+<!-- =====================================================
+     MOBILE OVERLAY
+     ===================================================== -->
+
+<div
+    class="sidebar-overlay"
+    id="sidebarOverlay"
+></div>
+
+
+<!-- =====================================================
+     SIDEBAR
+     ===================================================== -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+>
+
+    <!-- Brand -->
+
+    <div class="sidebar-brand">
+
+        <div class="sidebar-logo">
+
+            <i class="bi bi-shield-lock-fill"></i>
+
+        </div>
+
+        <div>
+
+            <h1>
+                FraudShield <span>AI</span>
+            </h1>
+
+            <p>
+                Banking Intelligence
+            </p>
+
+        </div>
+
+        <button
+            class="mobile-close"
+            id="mobileClose"
+        >
+
+            <i class="bi bi-x-lg"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- AI Status -->
+
+    <div class="sidebar-ai-status">
+
+        <span class="ai-pulse"></span>
+
+        <div>
+
+            <strong>
+                AI Engine Online
+            </strong>
+
+            <small>
+                Real-time monitoring
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- Navigation -->
+
+    <nav class="sidebar-nav">
+
+        <p class="nav-title">
+            MAIN MENU
+        </p>
+
+
+        <!-- Dashboard -->
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="nav-item active"
+        >
+
+            <i class="bi bi-grid-1x2-fill"></i>
+
+            <span>
+                Dashboard
+            </span>
+
+        </a>
+
+
+        <!-- Analyze -->
+
+        <a
+            href="{{ url_for('analyze_page') }}"
+            class="nav-item"
+        >
+
+            <i class="bi bi-shield-check"></i>
+
+            <span>
+                Analyze Transaction
+            </span>
+
+            <span class="nav-new">
+                AI
+            </span>
+
+        </a>
+
+
+        <!-- Transactions -->
+
+        <a
+            href="{{ url_for('transactions') }}"
+            class="nav-item"
+        >
+
+            <i class="bi bi-arrow-left-right"></i>
+
+            <span>
+                Transactions
+            </span>
+
+        </a>
+
+
+        <!-- Transaction Map -->
+
+        <a
+            href="{{ url_for('transaction_map') }}"
+            class="nav-item"
+        >
+
+            <i class="bi bi-map"></i>
+
+            <span>
+                Transaction Map
+            </span>
+
+            <span class="nav-new">
+                LIVE
+            </span>
+
+        </a>
+
+
+        <!-- Fraud Alerts -->
+
+        <a
+            href="{{ url_for('alerts') }}"
+            class="nav-item"
+        >
+
+            <i class="bi bi-bell-fill"></i>
+
+            <span>
+                Fraud Alerts
+            </span>
+
+            {% if statistics.high_risk > 0 %}
+
+            <span class="alert-count">
+                {{ statistics.high_risk }}
+            </span>
+
+            {% endif %}
+
+        </a>
+
+
+        <p class="nav-title second-title">
+            INTELLIGENCE
+        </p>
+
+
+        <!-- Analytics -->
+
+        <a
+            href="{{ url_for('analytics') }}"
+            class="nav-item"
+        >
+
+            <i class="bi bi-bar-chart-fill"></i>
+
+            <span>
+                Analytics
+            </span>
+
+        </a>
+
+
+        <!-- AI Assistant -->
+
+        <a
+            href="{{ url_for('assistant') }}"
+            class="nav-item"
+        >
+
+            <i class="bi bi-stars"></i>
+
+            <span>
+                AI Assistant
+            </span>
+
+        </a>
+
+
+        <p class="nav-title second-title">
+            ACCOUNT
+        </p>
+
+
+        <!-- Profile -->
+
+        <a
+            href="{{ url_for('profile') }}"
+            class="nav-item"
+        >
+
+            <i class="bi bi-person-circle"></i>
+
+            <span>
+                Profile
+            </span>
+
+        </a>
+
+
+        <!-- Logout -->
+
+        <a
+            href="{{ url_for('logout') }}"
+            class="nav-item logout-link"
+        >
+
+            <i class="bi bi-box-arrow-right"></i>
+
+            <span>
+                Logout
+            </span>
+
+        </a>
+
+    </nav>
+
+
+    <!-- Sidebar Bottom -->
+
+    <div class="sidebar-bottom">
+
+        <div class="security-card">
+
+            <div class="security-card-icon">
+
+                <i class="bi bi-shield-fill-check"></i>
+
+            </div>
+
+            <div>
+
+                <strong>
+                    Protected
+                </strong>
+
+                <small>
+                    AI security active
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+     ===================================================== -->
+
+<main class="main-content">
+
+
+    <!-- =================================================
+         TOPBAR
+         ================================================= -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button
+                class="mobile-menu"
+                id="mobileMenu"
+            >
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+
+            <div>
+
+                <p class="topbar-label">
+                    FRAUD INTELLIGENCE CENTER
+                </p>
+
+                <h2>
+                    Security Dashboard
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="topbar-right">
+
+
+            <!-- Search -->
+
+            <button
+                class="topbar-icon"
+                title="Search"
+            >
+
+                <i class="bi bi-search"></i>
+
+            </button>
+
+
+            <!-- Notification -->
+
+            <a
+                href="{{ url_for('alerts') }}"
+                class="topbar-icon notification-button"
+                title="Fraud Alerts"
+            >
+
+                <i class="bi bi-bell"></i>
+
+                {% if statistics.high_risk > 0 %}
+
+                <span class="notification-dot"></span>
+
+                {% endif %}
+
+            </a>
+
+
+            <!-- Profile -->
+
+            <a
+                href="{{ url_for('profile') }}"
+                class="topbar-profile"
+            >
+
+                <div class="profile-avatar">
+
+                    {{ username[0]|upper }}
+
+                </div>
+
+                <div class="profile-info">
+
+                    <strong>
+                        {{ username }}
+                    </strong>
+
+                    <small>
+                        Security Analyst
+                    </small>
+
+                </div>
+
+                <i class="bi bi-chevron-down"></i>
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+         DASHBOARD BODY
+         ================================================= -->
+
+    <div class="dashboard-body">
+
+
+        <!-- Welcome -->
+
+        <section class="welcome-section">
+
+            <div>
+
+                <div class="live-label">
+
+                    <span></span>
+
+                    LIVE MONITORING
+
+                </div>
+
+                <h1>
+
+                    Welcome back,
+
+                    <span>{{ username }}</span>
+
+                </h1>
+
+                <p>
+
+                    Here's your latest fraud intelligence overview.
+                    Your banking environment is being monitored by AI.
+
+                </p>
+
+            </div>
+
+
+            <a
+                href="{{ url_for('analyze_page') }}"
+                class="primary-action"
+            >
+
+                <i class="bi bi-plus-lg"></i>
+
+                Analyze Transaction
+
+            </a>
+
+        </section>
+
+
+        <!-- =================================================
+             STATISTICS
+             ================================================= -->
+
+        <section class="stats-grid">
+
+
+            <!-- Total -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon purple">
+
+                        <i class="bi bi-arrow-left-right"></i>
+
+                    </div>
+
+                    <span class="stat-badge neutral">
+
+                        <i class="bi bi-activity"></i>
+
+                        LIVE
+
+                    </span>
+
+                </div>
+
+
+                <div class="stat-content">
+
+                    <p>
+                        Total Transactions
+                    </p>
+
+                    <h3>
+                        {{ statistics.total }}
+                    </h3>
+
+                    <span>
+                        Transactions analyzed
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Fraud -->
+
+            <div class="stat-card danger-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon red">
+
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+
+                    </div>
+
+                    <span class="stat-badge danger">
+                        FRAUD
+                    </span>
+
+                </div>
+
+
+                <div class="stat-content">
+
+                    <p>
+                        Fraud Detected
+                    </p>
+
+                    <h3>
+                        {{ statistics.fraud }}
+                    </h3>
+
+                    <span>
+                        Suspicious transactions
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Safe -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon green">
+
+                        <i class="bi bi-shield-fill-check"></i>
+
+                    </div>
+
+                    <span class="stat-badge success">
+                        SAFE
+                    </span>
+
+                </div>
+
+
+                <div class="stat-content">
+
+                    <p>
+                        Safe Transactions
+                    </p>
+
+                    <h3>
+                        {{ statistics.safe }}
+                    </h3>
+
+                    <span>
+                        Normal activity detected
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- High Risk -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <div class="stat-icon orange">
+
+                        <i class="bi bi-lightning-charge-fill"></i>
+
+                    </div>
+
+                    <span class="stat-badge warning">
+                        ALERT
+                    </span>
+
+                </div>
+
+
+                <div class="stat-content">
+
+                    <p>
+                        High Risk
+                    </p>
+
+                    <h3>
+                        {{ statistics.high_risk }}
+                    </h3>
+
+                    <span>
+                        Require attention
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- =================================================
+             MAIN DASHBOARD GRID
+             ================================================= -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- Risk Overview -->
+
+            <div class="dashboard-card risk-overview">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="card-label">
+                            AI INTELLIGENCE
+                        </span>
+
+                        <h2>
+                            Risk Overview
+                        </h2>
+
+                    </div>
+
+                    <div class="ai-mini-badge">
+
+                        <span></span>
+
+                        AI ACTIVE
+
+                    </div>
+
+                </div>
+
+
+                <div class="risk-visual">
+
+                    <div class="risk-ring">
+
+                        <div class="risk-ring-inner">
+
+                            <strong>
+                                {{ statistics.high_risk }}
+                            </strong>
+
+                            <span>
+                                High Risk
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="risk-details">
+
+
+                        <!-- Low -->
+
+                        <div class="risk-detail">
+
+                            <span class="risk-dot low"></span>
+
+                            <div>
+
+                                <strong>
+                                    Low Risk
+                                </strong>
+
+                                <small>
+                                    Normal behavior
+                                </small>
+
+                            </div>
+
+                            <b>
+                                {{ statistics.low_risk }}
+                            </b>
+
+                        </div>
+
+
+                        <!-- Medium -->
+
+                        <div class="risk-detail">
+
+                            <span class="risk-dot medium"></span>
+
+                            <div>
+
+                                <strong>
+                                    Medium Risk
+                                </strong>
+
+                                <small>
+                                    Monitor activity
+                                </small>
+
+                            </div>
+
+                            <b>
+                                {{ statistics.medium_risk }}
+                            </b>
+
+                        </div>
+
+
+                        <!-- High -->
+
+                        <div class="risk-detail">
+
+                            <span class="risk-dot high"></span>
+
+                            <div>
+
+                                <strong>
+                                    High Risk
+                                </strong>
+
+                                <small>
+                                    Immediate attention
+                                </small>
+
+                            </div>
+
+                            <b>
+                                {{ statistics.high_risk }}
+                            </b>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ai-insight">
+
+                    <div class="insight-icon">
+
+                        <i class="bi bi-stars"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            AI Security Insight
+                        </strong>
+
+                        <p>
+
+                            FraudShield continuously analyzes
+                            transaction behavior to identify unusual
+                            patterns before they become threats.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Security Score -->
+
+            <div class="dashboard-card security-score-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="card-label">
+                            SECURITY STATUS
+                        </span>
+
+                        <h2>
+                            Protection Score
+                        </h2>
+
+                    </div>
+
+                    <i
+                        class="bi bi-shield-check card-header-icon"
+                    ></i>
+
+                </div>
+
+
+                <div class="security-score">
+
+
+                    {% if statistics.total > 0 %}
+
+                        {% set protection =
+                            (
+                                (
+                                    statistics.safe
+                                    /
+                                    statistics.total
+                                ) * 100
+                            ) | round(0)
+                        %}
+
+                    {% else %}
+
+                        {% set protection = 100 %}
+
+                    {% endif %}
+
+
+                    <div class="score-number">
+
+                        <strong>
+                            {{ protection }}%
+                        </strong>
+
+                        <span>
+                            Protected
+                        </span>
+
+                    </div>
+
+
+                    <div class="score-bar">
+
+                        <div
+                            class="score-progress"
+                            style="width: {{ protection }}%;"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="score-status">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        <span>
+                            Security systems operational
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="score-features">
+
+
+                    <div>
+
+                        <i class="bi bi-cpu"></i>
+
+                        <span>
+                            AI Model
+                        </span>
+
+                        <strong>
+                            Active
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="bi bi-database-check"></i>
+
+                        <span>
+                            Database
+                        </span>
+
+                        <strong>
+                            Connected
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <i class="bi bi-broadcast"></i>
+
+                        <span>
+                            Monitoring
+                        </span>
+
+                        <strong>
+                            Live
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TRANSACTION MAP PREVIEW
+             ================================================= -->
+
+        <section class="dashboard-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <span class="card-label">
+                        GEO INTELLIGENCE
+                    </span>
+
+                    <h2>
+                        Transaction Map
+                    </h2>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('transaction_map') }}"
+                    class="view-all"
+                >
+
+                    Open Map
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <div
+                style="
+                    padding: 25px;
+                    border-radius: 14px;
+                    background:
+                        linear-gradient(
+                            135deg,
+                            #101c31,
+                            #172943
+                        );
+                    text-align: center;
+                "
+            >
+
+                <i
+                    class="bi bi-globe2"
+                    style="
+                        font-size: 55px;
+                        display: block;
+                        margin-bottom: 15px;
+                    "
+                ></i>
+
+
+                <h3 style="margin-bottom: 8px;">
+
+                    Global Transaction Monitoring
+
+                </h3>
+
+
+                <p
+                    style="
+                        margin: 0 auto 18px;
+                        max-width: 650px;
+                        opacity: 0.75;
+                    "
+                >
+
+                    Track transaction activity by location
+                    and identify suspicious geographic patterns
+                    using FraudShield AI.
+
+                </p>
+
+
+                <a
+                    href="{{ url_for('transaction_map') }}"
+                    class="primary-action"
+                    style="
+                        display: inline-flex;
+                    "
+                >
+
+                    <i class="bi bi-map"></i>
+
+                    View Transaction Map
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RECENT TRANSACTIONS
+             ================================================= -->
+
+        <section class="dashboard-card transactions-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <span class="card-label">
+                        TRANSACTION MONITOR
+                    </span>
+
+                    <h2>
+                        Recent Transactions
+                    </h2>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('transactions') }}"
+                    class="view-all"
+                >
+
+                    View all
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            {% if transactions %}
+
+
+            <div class="table-wrapper">
+
+                <table class="transaction-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Transaction
+                            </th>
+
+                            <th>
+                                Customer
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                            <th>
+                                Location
+                            </th>
+
+                            <th>
+                                Risk
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% for transaction in transactions[:6] %}
+
+                        <tr>
+
+
+                            <!-- Transaction -->
+
+                            <td>
+
+                                <div class="transaction-id">
+
+                                    <span class="transaction-icon">
+
+                                        <i
+                                            class="bi bi-arrow-left-right"
+                                        ></i>
+
+                                    </span>
+
+                                    <div>
+
+                                        <strong>
+
+                                            {{ transaction.transaction_id }}
+
+                                        </strong>
+
+                                        <small>
+
+                                            {{ transaction.created_at }}
+
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Customer -->
+
+                            <td>
+
+                                <span class="customer-name">
+
+                                    {{ transaction.customer_name }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Amount -->
+
+                            <td>
+
+                                <strong class="amount">
+
+                                    ₹{{ "%.2f"|format(transaction.amount) }}
+
+                                </strong>
+
+                            </td>
+
+
+                            <!-- Location -->
+
+                            <td>
+
+                                <span class="location">
+
+                                    <i class="bi bi-geo-alt"></i>
+
+                                    {{ transaction.location }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- Risk -->
+
+                            <td>
+
+                                <div class="risk-score">
+
+                                    <strong>
+
+                                        {{ transaction.risk_score }}%
+
+                                    </strong>
+
+                                    <div class="mini-progress">
+
+                                        <span
+                                            class="{{ transaction.risk_level|lower }}"
+                                            style="
+                                                width:
+                                                {{ transaction.risk_score }}%;
+                                            "
+                                        ></span>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- Status -->
+
+                            <td>
+
+
+                                {% if transaction.prediction == "Fraud" %}
+
+                                <span class="status-pill fraud">
+
+                                    <span></span>
+
+                                    Fraud
+
+                                </span>
+
+
+                                {% elif transaction.prediction == "Review" %}
+
+                                <span class="status-pill review">
+
+                                    <span></span>
+
+                                    Review
+
+                                </span>
+
+
+                                {% else %}
+
+                                <span class="status-pill safe">
+
+                                    <span></span>
+
+                                    Safe
+
+                                </span>
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                        </tr>
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+
+            <!-- Empty State -->
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+
+                    <i class="bi bi-shield-check"></i>
+
+                </div>
+
+                <h3>
+                    No transactions yet
+                </h3>
+
+                <p>
+
+                    Analyze your first transaction to see
+                    AI fraud intelligence here.
+
+                </p>
+
+                <a
+                    href="{{ url_for('analyze_page') }}"
+                    class="primary-action"
+                >
+
+                    <i class="bi bi-shield-check"></i>
+
+                    Analyze First Transaction
+
+                </a>
+
+            </div>
+
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =================================================
+             QUICK ACTIONS
+             ================================================= -->
+
+        <section class="quick-actions-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span>
+                        QUICK ACCESS
+                    </span>
+
+                    <h2>
+                        Security Tools
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-actions">
+
+
+                <!-- Analyze -->
+
+                <a
+                    href="{{ url_for('analyze_page') }}"
+                    class="quick-action"
+                >
+
+                    <div class="quick-icon purple">
+
+                        <i class="bi bi-shield-plus"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Analyze Transaction
+                        </strong>
+
+                        <span>
+                            Run AI fraud detection
+                        </span>
+
+                    </div>
+
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+
+                <!-- Map -->
+
+                <a
+                    href="{{ url_for('transaction_map') }}"
+                    class="quick-action"
+                >
+
+                    <div class="quick-icon blue">
+
+                        <i class="bi bi-map"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Transaction Map
+                        </strong>
+
+                        <span>
+                            Explore transaction locations
+                        </span>
+
+                    </div>
+
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+
+                <!-- Analytics -->
+
+                <a
+                    href="{{ url_for('analytics') }}"
+                    class="quick-action"
+                >
+
+                    <div class="quick-icon blue">
+
+                        <i class="bi bi-bar-chart-line"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            View Analytics
+                        </strong>
+
+                        <span>
+                            Explore fraud intelligence
+                        </span>
+
+                    </div>
+
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+
+                <!-- Assistant -->
+
+                <a
+                    href="{{ url_for('assistant') }}"
+                    class="quick-action"
+                >
+
+                    <div class="quick-icon cyan">
+
+                        <i class="bi bi-stars"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            AI Assistant
+                        </strong>
+
+                        <span>
+                            Ask your security assistant
+                        </span>
+
+                    </div>
+
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FOOTER
+             ================================================= -->
+
+        <footer class="dashboard-footer">
+
+            <span>
+                FraudShield AI © 2026
+            </span>
+
+            <span>
+                Intelligent Banking Fraud Detection System
+            </span>
+
+            <span class="footer-online">
+
+                <span></span>
+
+                All systems operational
+
+            </span>
+
+        </footer>
+
+
+    </div>
+
+</main>
+
+
+<!-- =====================================================
+     DASHBOARD JAVASCRIPT
+     ===================================================== -->
+
+<script>
+
+
+    const mobileMenu =
+        document.getElementById("mobileMenu");
+
+
+    const mobileClose =
+        document.getElementById("mobileClose");
+
+
+    const sidebar =
+        document.getElementById("sidebar");
+
+
+    const sidebarOverlay =
+        document.getElementById("sidebarOverlay");
+
+
+    function openSidebar() {
+
+        sidebar.classList.add("open");
+
+        sidebarOverlay.classList.add("active");
+
+    }
+
+
+    function closeSidebar() {
+
+        sidebar.classList.remove("open");
+
+        sidebarOverlay.classList.remove("active");
+
+    }
+
+
+    if (mobileMenu) {
+
+        mobileMenu.addEventListener(
+            "click",
+            openSidebar
+        );
+
+    }
+
+
+    if (mobileClose) {
+
+        mobileClose.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+    }
+
+
+    if (sidebarOverlay) {
+
+        sidebarOverlay.addEventListener(
+            "click",
+            closeSidebar
+        );
+
+    }
+
+
+    const navLinks =
+        document.querySelectorAll(".nav-item");
+
+
+    navLinks.forEach(function (link) {
+
+        link.addEventListener(
+            "click",
+            function () {
+
+                if (window.innerWidth <= 850) {
+
+                    closeSidebar();
+
+                }
+
+            }
+        );
+
+    });
+
+
+</script>
+
+
+</body>
+
+</html>

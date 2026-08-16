@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FraudShield AI | Secure Login</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Main CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <!-- Login CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/login.css') }}"
+    >
+</head>
+
+<body class="login-page">
+
+    <!-- Animated Background -->
+    <div class="background-animation">
+
+        <span class="circle circle-one"></span>
+        <span class="circle circle-two"></span>
+        <span class="circle circle-three"></span>
+
+        <span class="grid-line line-one"></span>
+        <span class="grid-line line-two"></span>
+        <span class="grid-line line-three"></span>
+
+    </div>
+
+
+    <!-- Main Login Container -->
+    <main class="login-container">
+
+        <!-- Left Information Section -->
+        <section class="login-info">
+
+            <div class="brand">
+
+                <div class="brand-logo">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+
+                <div>
+                    <h1>FraudShield <span>AI</span></h1>
+                    <p>Intelligent Banking Security</p>
+                </div>
+
+            </div>
+
+
+            <div class="hero-content">
+
+                <div class="security-badge">
+                    <span class="status-dot"></span>
+                    AI Protection System Active
+                </div>
+
+                <h2>
+                    Protect every
+                    <span>transaction.</span>
+                </h2>
+
+                <p>
+                    FraudShield AI uses intelligent transaction analysis
+                    to identify suspicious banking activity and calculate
+                    real-time fraud risk.
+                </p>
+
+            </div>
+
+
+            <!-- Security Features -->
+            <div class="security-features">
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-robot"></i>
+                    </div>
+
+                    <div>
+                        <h3>AI Fraud Detection</h3>
+                        <p>Machine-learning powered analysis</p>
+                    </div>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+
+                    <div>
+                        <h3>Risk Intelligence</h3>
+                        <p>Smart 0–100 transaction risk scoring</p>
+                    </div>
+
+                </div>
+
+
+                <div class="feature-item">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-bell-fill"></i>
+                    </div>
+
+                    <div>
+                        <h3>Instant Alerts</h3>
+                        <p>Identify high-risk activity quickly</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="login-footer-info">
+
+                <div>
+                    <i class="bi bi-shield-check"></i>
+                    Secure Environment
+                </div>
+
+                <div>
+                    <i class="bi bi-cpu"></i>
+                    AI Powered
+                </div>
+
+                <div>
+                    <i class="bi bi-database-check"></i>
+                    Data Protected
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Login Card -->
+        <section class="login-panel">
+
+            <div class="login-card">
+
+                <!-- Mobile Brand -->
+                <div class="mobile-brand">
+
+                    <div class="brand-logo">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </div>
+
+                    <div>
+                        <h1>FraudShield <span>AI</span></h1>
+                        <p>Banking Security Platform</p>
+                    </div>
+
+                </div>
+
+
+                <div class="login-heading">
+
+                    <div class="login-icon">
+                        <i class="bi bi-person-lock"></i>
+                    </div>
+
+                    <h2>Welcome back</h2>
+
+                    <p>
+                        Sign in to access your fraud intelligence dashboard.
+                    </p>
+
+                </div>
+
+
+                <!-- Error Message -->
+                {% if error %}
+
+                <div class="login-error">
+
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+
+                    <span>{{ error }}</span>
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- Login Form -->
+                <form
+                    action="{{ url_for('login') }}"
+                    method="POST"
+                    id="loginForm"
+                >
+
+                    <!-- Username -->
+                    <div class="form-group">
+
+                        <label for="username">
+                            Username or Email
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-person"></i>
+
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="form-group">
+
+                        <div class="password-label">
+
+                            <label for="password">
+                                Password
+                            </label>
+
+                            <span>
+                                Secure access
+                            </span>
+
+                        </div>
+
+                        <div class="input-wrapper">
+
+                            <i class="bi bi-lock"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="passwordToggle"
+                                aria-label="Show password"
+                            >
+                                <i class="bi bi-eye"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Remember Me -->
+                    <div class="login-options">
+
+                        <label class="remember-me">
+
+                            <input
+                                type="checkbox"
+                                name="remember"
+                            >
+
+                            <span class="custom-checkbox"></span>
+
+                            <span>Remember me</span>
+
+                        </label>
+
+                        <span class="secure-login">
+                            <i class="bi bi-shield-check"></i>
+                            Secure Login
+                        </span>
+
+                    </div>
+
+
+                    <!-- Login Button -->
+                    <button
+                        type="submit"
+                        class="login-button"
+                        id="loginButton"
+                    >
+
+                        <span class="button-text">
+                            Sign In to FraudShield
+                        </span>
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+
+                <!-- Demo Information -->
+                <div class="demo-info">
+
+                    <div class="demo-title">
+
+                        <i class="bi bi-info-circle"></i>
+
+                        <span>Demo Access</span>
+
+                    </div>
+
+                    <p>
+                        For this project demo, enter any username
+                        and password to continue.
+                    </p>
+
+                </div>
+
+
+                <!-- Security Status -->
+                <div class="security-status">
+
+                    <div class="status-indicator">
+                        <span></span>
+                    </div>
+
+                    <div>
+
+                        <strong>FraudShield System Online</strong>
+
+                        <small>
+                            AI monitoring services are operational
+                        </small>
+
+                    </div>
+
+                    <i class="bi bi-check-circle-fill status-check"></i>
+
+                </div>
+
+            </div>
+
+
+            <div class="copyright">
+
+                <span>
+                    © 2026 FraudShield AI
+                </span>
+
+                <span>
+                    Intelligent Banking Protection
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Login JavaScript -->
+    <script>
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const passwordToggle =
+            document.getElementById("passwordToggle");
+
+
+        passwordToggle.addEventListener("click", function () {
+
+            const icon =
+                this.querySelector("i");
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+
+                icon.classList.remove("bi-eye");
+
+                icon.classList.add("bi-eye-slash");
+
+                this.setAttribute(
+                    "aria-label",
+                    "Hide password"
+                );
+
+            } else {
+
+                passwordInput.type = "password";
+
+                icon.classList.remove("bi-eye-slash");
+
+                icon.classList.add("bi-eye");
+
+                this.setAttribute(
+                    "aria-label",
+                    "Show password"
+                );
+
+            }
+
+        });
+
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const loginButton =
+            document.getElementById("loginButton");
+
+
+        loginForm.addEventListener("submit", function () {
+
+            loginButton.classList.add("loading");
+
+            loginButton.querySelector(
+                ".button-text"
+            ).textContent = "Authenticating...";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

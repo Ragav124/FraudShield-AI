@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FraudShield AI - Analytics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/analytics.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="bi bi-shield-lock-fill"></i>
+            </div>
+
+            <div>
+
+                <h1>
+                    FraudShield <span>AI</span>
+                </h1>
+
+                <small>
+                    Banking Intelligence
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="ai-status">
+
+            <span></span>
+
+            <div>
+
+                <strong>
+                    AI Engine Online
+                </strong>
+
+                <small>
+                    Real-time monitoring
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="{{ url_for('dashboard') }}">
+
+                <i class="bi bi-grid-fill"></i>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="{{ url_for('analyze_page') }}">
+
+                <i class="bi bi-shield-check"></i>
+
+                Analyze Transaction
+
+            </a>
+
+
+            <a href="{{ url_for('transactions') }}">
+
+                <i class="bi bi-arrow-left-right"></i>
+
+                Transactions
+
+            </a>
+
+
+            <a href="{{ url_for('alerts') }}">
+
+                <i class="bi bi-bell-fill"></i>
+
+                Fraud Alerts
+
+            </a>
+
+
+            <a href="{{ url_for('analytics') }}"
+               class="active">
+
+                <i class="bi bi-bar-chart-fill"></i>
+
+                Analytics
+
+            </a>
+
+
+            <a href="{{ url_for('assistant') }}">
+
+                <i class="bi bi-stars"></i>
+
+                AI Assistant
+
+            </a>
+
+
+            <a href="{{ url_for('profile') }}">
+
+                <i class="bi bi-person-circle"></i>
+
+                Profile
+
+            </a>
+
+        </nav>
+
+
+        <div class="logout-area">
+
+            <a href="{{ url_for('logout') }}">
+
+                <i class="bi bi-box-arrow-right"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+
+                <span class="eyebrow">
+                    FRAUD INTELLIGENCE
+                </span>
+
+                <h2>
+                    Security Analytics
+                </h2>
+
+                <p>
+                    Visual insights generated from analyzed transactions.
+                </p>
+
+            </div>
+
+
+            <a href="{{ url_for('analyze_page') }}"
+               class="analyze-button">
+
+                <i class="bi bi-shield-plus"></i>
+
+                New Analysis
+
+            </a>
+
+        </header>
+
+
+        <!-- =================================================
+             SUMMARY CARDS
+             ================================================= -->
+
+        <section class="summary-grid">
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon purple">
+
+                    <i class="bi bi-database"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Total Transactions
+                    </span>
+
+                    <strong>
+                        {{ statistics.total }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon red">
+
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Fraud Detected
+                    </span>
+
+                    <strong>
+                        {{ statistics.fraud }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon green">
+
+                    <i class="bi bi-shield-check"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Safe Transactions
+                    </span>
+
+                    <strong>
+                        {{ statistics.safe }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon orange">
+
+                    <i class="bi bi-speedometer2"></i>
+
+                </div>
+
+                <div>
+
+                    <span>
+                        Average Risk
+                    </span>
+
+                    <strong>
+                        {{ statistics.average_risk }}%
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CHART GRID
+             ================================================= -->
+
+        <section class="chart-grid">
+
+
+            <!-- FRAUD VS SAFE -->
+
+            <div class="chart-card large">
+
+                <div class="chart-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            TRANSACTION HEALTH
+                        </span>
+
+                        <h3>
+                            Fraud vs Safe Transactions
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="statusChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <!-- RISK DISTRIBUTION -->
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            AI RISK ANALYSIS
+                        </span>
+
+                        <h3>
+                            Risk Distribution
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-container donut-container">
+
+                    <canvas id="riskChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <!-- TRANSACTION TYPES -->
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            PAYMENT CHANNELS
+                        </span>
+
+                        <h3>
+                            Transaction Types
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="typeChart"></canvas>
+
+                </div>
+
+            </div>
+
+
+            <!-- RISK TREND -->
+
+            <div class="chart-card large">
+
+                <div class="chart-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            SECURITY TREND
+                        </span>
+
+                        <h3>
+                            Transaction Risk Timeline
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="trendChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             AI INSIGHT
+             ================================================= -->
+
+        <section class="insight-card">
+
+            <div class="insight-icon">
+
+                <i class="bi bi-stars"></i>
+
+            </div>
+
+            <div>
+
+                <span class="eyebrow">
+                    FRAUDSHIELD AI INSIGHT
+                </span>
+
+                <h3>
+                    Security Intelligence Summary
+                </h3>
+
+                <p id="insightText">
+                    Loading analytics insight...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FOOTER
+             ================================================= -->
+
+        <footer>
+
+            <span>
+                FraudShield AI © 2026
+            </span>
+
+            <span>
+                Analytics Engine Active
+            </span>
+
+            <span class="online">
+
+                <span></span>
+
+                System Online
+
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    const transactions = [
+        {% for transaction in transactions %}
+
+        {
+            id: "{{ transaction.transaction_id }}",
+            prediction: "{{ transaction.prediction }}",
+            risk: {{ transaction.risk_score }},
+            type: "{{ transaction.transaction_type }}"
+        }
+
+        {% if not loop.last %},{% endif %}
+
+        {% endfor %}
+    ];
+
+
+    /* =====================================================
+       COUNTS
+       ===================================================== */
+
+    const fraudCount =
+        transactions.filter(
+            item => item.prediction === "Fraud"
+        ).length;
+
+
+    const safeCount =
+        transactions.filter(
+            item => item.prediction === "Safe"
+        ).length;
+
+
+    const reviewCount =
+        transactions.filter(
+            item => item.prediction === "Review"
+        ).length;
+
+
+    const lowRisk =
+        transactions.filter(
+            item => item.risk < 40
+        ).length;
+
+
+    const mediumRisk =
+        transactions.filter(
+            item => item.risk >= 40 && item.risk < 70
+        ).length;
+
+
+    const highRisk =
+        transactions.filter(
+            item => item.risk >= 70
+        ).length;
+
+
+    /* =====================================================
+       FRAUD VS SAFE CHART
+       ===================================================== */
+
+    new Chart(
+        document.getElementById("statusChart"),
+        {
+            type: "bar",
+
+            data: {
+
+                labels: [
+                    "Safe",
+                    "Review",
+                    "Fraud"
+                ],
+
+                datasets: [
+
+                    {
+                        label: "Transactions",
+
+                        data: [
+                            safeCount,
+                            reviewCount,
+                            fraudCount
+                        ],
+
+                        borderWidth: 0,
+
+                        borderRadius: 8
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       RISK DISTRIBUTION
+       ===================================================== */
+
+    new Chart(
+        document.getElementById("riskChart"),
+        {
+            type: "doughnut",
+
+            data: {
+
+                labels: [
+                    "Low Risk",
+                    "Medium Risk",
+                    "High Risk"
+                ],
+
+                datasets: [
+
+                    {
+                        data: [
+                            lowRisk,
+                            mediumRisk,
+                            highRisk
+                        ],
+
+                        borderWidth: 0
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                cutout: "68%",
+
+                plugins: {
+
+                    legend: {
+                        position: "bottom"
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       TRANSACTION TYPES
+       ===================================================== */
+
+    const typeCounts = {};
+
+
+    transactions.forEach(
+        function(transaction) {
+
+            const type =
+                transaction.type || "Unknown";
+
+            typeCounts[type] =
+                (typeCounts[type] || 0) + 1;
+
+        }
+    );
+
+
+    new Chart(
+        document.getElementById("typeChart"),
+        {
+            type: "bar",
+
+            data: {
+
+                labels:
+                    Object.keys(typeCounts),
+
+                datasets: [
+
+                    {
+                        label: "Transactions",
+
+                        data:
+                            Object.values(typeCounts),
+
+                        borderWidth: 0,
+
+                        borderRadius: 8
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    }
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       RISK TIMELINE
+       ===================================================== */
+
+    const timelineLabels =
+        transactions
+            .slice()
+            .reverse()
+            .map(
+                item => item.id
+            );
+
+
+    const timelineRisk =
+        transactions
+            .slice()
+            .reverse()
+            .map(
+                item => item.risk
+            );
+
+
+    new Chart(
+        document.getElementById("trendChart"),
+        {
+            type: "line",
+
+            data: {
+
+                labels: timelineLabels,
+
+                datasets: [
+
+                    {
+                        label: "Risk Score",
+
+                        data: timelineRisk,
+
+                        tension: 0.35,
+
+                        fill: true,
+
+                        borderWidth: 2,
+
+                        pointRadius: 4
+
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        max: 100
+
+                    }
+
+                }
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       AI INSIGHT
+       ===================================================== */
+
+    const insightText =
+        document.getElementById(
+            "insightText"
+        );
+
+
+    let insight = "";
+
+
+    if (transactions.length === 0) {
+
+        insight =
+            "No transaction data is available yet. Run a transaction analysis to generate security intelligence.";
+
+    } else if (fraudCount > 0) {
+
+        insight =
+            `FraudShield AI has detected ${fraudCount} fraud transaction(s). ${highRisk} transaction(s) currently have a high-risk score and should receive priority review.`;
+
+    } else if (reviewCount > 0) {
+
+        insight =
+            `No confirmed fraud transactions are currently recorded, but ${reviewCount} transaction(s) require additional review.`;
+
+    } else {
+
+        insight =
+            "Current transaction activity appears relatively stable. Continue monitoring new transactions for unusual behavior.";
+
+    }
+
+
+    insightText.textContent = insight;
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FraudShield AI - Transaction Analyzer</title>
+
+    <!-- Analyzer CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/analyzer.css') }}">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         PAGE
+         ===================================================== -->
+
+    <div class="page">
+
+
+        <!-- =================================================
+             HEADER
+             ================================================= -->
+
+        <header class="top-header">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="brand">
+
+                <div class="brand-icon">
+
+                    <i class="bi bi-shield-check"></i>
+
+                </div>
+
+                <div class="brand-text">
+
+                    <h1>FraudShield AI</h1>
+
+                    <span>Intelligent Banking Security</span>
+
+                </div>
+
+            </a>
+
+
+            <div class="header-status">
+
+                <span class="status-dot"></span>
+
+                AI Engine Online
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             MAIN
+             ================================================= -->
+
+        <main class="main-content">
+
+
+            <!-- PAGE TITLE -->
+
+            <section class="page-title">
+
+                <div class="title-icon">
+
+                    <i class="bi bi-cpu"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Transaction Analyzer</h2>
+
+                    <p>
+                        Analyze banking transactions using intelligent
+                        fraud-risk signals.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 ANALYSIS CARD
+                 ================================================= -->
+
+            <section class="analysis-card">
+
+
+                <!-- CARD HEADER -->
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+
+                            <i class="bi bi-stars"></i>
+
+                            Analyze Transaction
+
+                        </h3>
+
+                        <p>
+                            Enter the transaction details below.
+                            FraudShield AI will calculate the risk level.
+                        </p>
+
+                    </div>
+
+
+                    <div class="secure-badge">
+
+                        <i class="bi bi-shield-lock-fill"></i>
+
+                        Secure Analysis
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     FORM
+                     ================================================= -->
+
+                <form action="{{ url_for('predict') }}"
+                      method="POST"
+                      id="analysisForm">
+
+
+                    <div class="form-grid">
+
+
+                        <!-- CUSTOMER NAME -->
+
+                        <div class="form-group">
+
+                            <label for="customer_name">
+
+                                <i class="bi bi-person-fill"></i>
+
+                                Customer Name
+
+                            </label>
+
+                            <input
+                                type="text"
+                                id="customer_name"
+                                name="customer_name"
+                                placeholder="Enter customer name"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- AMOUNT -->
+
+                        <div class="form-group">
+
+                            <label for="amount">
+
+                                <i class="bi bi-currency-rupee"></i>
+
+                                Transaction Amount
+
+                            </label>
+
+                            <input
+                                type="number"
+                                id="amount"
+                                name="amount"
+                                placeholder="Enter amount"
+                                min="0"
+                                step="0.01"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- TRANSACTION TYPE -->
+
+                        <div class="form-group">
+
+                            <label for="transaction_type">
+
+                                <i class="bi bi-arrow-left-right"></i>
+
+                                Transaction Type
+
+                            </label>
+
+                            <select
+                                id="transaction_type"
+                                name="transaction_type"
+                                required
+                            >
+
+                                <option value="UPI">
+                                    UPI
+                                </option>
+
+                                <option value="ATM">
+                                    ATM
+                                </option>
+
+                                <option value="Online">
+                                    Online Banking
+                                </option>
+
+                                <option value="NEFT">
+                                    NEFT
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- LOCATION -->
+
+                        <div class="form-group">
+
+                            <label for="location">
+
+                                <i class="bi bi-geo-alt-fill"></i>
+
+                                Transaction Location
+
+                            </label>
+
+                            <input
+                                type="text"
+                                id="location"
+                                name="location"
+                                placeholder="Example: Chennai"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- TIME -->
+
+                        <div class="form-group">
+
+                            <label for="time">
+
+                                <i class="bi bi-clock-fill"></i>
+
+                                Transaction Time
+
+                            </label>
+
+                            <input
+                                type="time"
+                                id="time"
+                                name="time"
+                            >
+
+                        </div>
+
+
+
+                        <!-- DEVICE -->
+
+                        <div class="form-group">
+
+                            <label for="device">
+
+                                <i class="bi bi-phone-fill"></i>
+
+                                Device Used
+
+                            </label>
+
+                            <select
+                                id="device"
+                                name="device"
+                                required
+                            >
+
+                                <option value="Mobile">
+                                    Mobile
+                                </option>
+
+                                <option value="Laptop">
+                                    Laptop
+                                </option>
+
+                                <option value="Tablet">
+                                    Tablet
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- PREVIOUS TRANSACTIONS -->
+
+                        <div class="form-group">
+
+                            <label for="previous_transactions">
+
+                                <i class="bi bi-clock-history"></i>
+
+                                Previous Transactions
+
+                            </label>
+
+                            <input
+                                type="number"
+                                id="previous_transactions"
+                                name="previous_transactions"
+                                placeholder="Example: 25"
+                                min="0"
+                                value="0"
+                            >
+
+                        </div>
+
+
+
+                        <!-- ACCOUNT AGE -->
+
+                        <div class="form-group">
+
+                            <label for="account_age">
+
+                                <i class="bi bi-calendar-check-fill"></i>
+
+                                Account Age
+
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <input
+                                    type="number"
+                                    id="account_age"
+                                    name="account_age"
+                                    placeholder="Example: 24"
+                                    min="0"
+                                    value="12"
+                                >
+
+                                <span>Months</span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- FREQUENCY -->
+
+                        <div class="form-group">
+
+                            <label for="frequency">
+
+                                <i class="bi bi-graph-up-arrow"></i>
+
+                                Transaction Frequency
+
+                            </label>
+
+                            <input
+                                type="number"
+                                id="frequency"
+                                name="frequency"
+                                placeholder="Transactions per day"
+                                min="0"
+                                value="2"
+                            >
+
+                        </div>
+
+
+
+                        <!-- INTERNATIONAL -->
+
+                        <div class="form-group">
+
+                            <label for="international">
+
+                                <i class="bi bi-globe2"></i>
+
+                                International Transaction
+
+                            </label>
+
+                            <select
+                                id="international"
+                                name="international"
+                                required
+                            >
+
+                                <option value="No">
+                                    No
+                                </option>
+
+                                <option value="Yes">
+                                    Yes
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         AI INFORMATION
+                         ================================================= -->
+
+                    <div class="ai-box">
+
+                        <div class="ai-icon">
+
+                            <i class="bi bi-stars"></i>
+
+                        </div>
+
+                        <div class="ai-content">
+
+                            <h4>AI Risk Analysis</h4>
+
+                            <p>
+
+                                FraudShield AI evaluates transaction
+                                amount, location, device, account age,
+                                transaction frequency and behavioral
+                                patterns to calculate a risk score.
+
+                            </p>
+
+                        </div>
+
+                        <div class="ai-badge">
+
+                            AI POWERED
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         BUTTON
+                         ================================================= -->
+
+                    <button
+                        type="submit"
+                        class="analyze-button"
+                        id="analyzeButton"
+                    >
+
+                        <span>
+
+                            <i class="bi bi-cpu-fill"></i>
+
+                            Analyze with AI
+
+                        </span>
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+
+                </form>
+
+
+            </section>
+
+
+
+            <!-- =================================================
+                 SECURITY INFORMATION
+                 ================================================= -->
+
+            <section class="security-section">
+
+                <div class="security-item">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <div>
+
+                        <strong>Secure Processing</strong>
+
+                        <span>
+                            Transaction data is processed securely.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="security-item">
+
+                    <i class="bi bi-lightning-charge"></i>
+
+                    <div>
+
+                        <strong>Instant Analysis</strong>
+
+                        <span>
+                            Risk evaluation happens immediately.
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="security-item">
+
+                    <i class="bi bi-activity"></i>
+
+                    <div>
+
+                        <strong>Risk Intelligence</strong>
+
+                        <span>
+                            Multiple behavioral signals are evaluated.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 BACK BUTTON
+                 ================================================= -->
+
+            <div class="back-area">
+
+                <a href="{{ url_for('dashboard') }}">
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Back to Dashboard
+
+                </a>
+
+            </div>
+
+
+        </main>
+
+
+        <!-- =================================================
+             FOOTER
+             ================================================= -->
+
+        <footer>
+
+            <p>
+
+                <i class="bi bi-shield-lock"></i>
+
+                FraudShield AI
+
+                <span>•</span>
+
+                Intelligent Banking Fraud Detection System
+
+            </p>
+
+        </footer>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script>
+
+        const form =
+            document.getElementById("analysisForm");
+
+        const button =
+            document.getElementById("analyzeButton");
+
+
+        form.addEventListener("submit", function () {
+
+            button.classList.add("loading");
+
+            button.innerHTML = `
+                <span>
+                    <i class="bi bi-hourglass-split"></i>
+                    Analyzing Transaction...
+                </span>
+            `;
+
+        });
+
+
+        /* Prevent negative values */
+
+        const numberInputs =
+            document.querySelectorAll(
+                'input[type="number"]'
+            );
+
+
+        numberInputs.forEach(function (input) {
+
+            input.addEventListener(
+                "input",
+                function () {
+
+                    if (this.value < 0) {
+
+                        this.value = 0;
+
+                    }
+
+                }
+            );
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FraudShield AI - Transactions</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/transactions.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="brand">
+
+            <div class="brand-icon">
+
+                <i class="bi bi-shield-lock-fill"></i>
+
+            </div>
+
+            <div>
+
+                <h1>
+                    FraudShield <span>AI</span>
+                </h1>
+
+                <small>
+                    Banking Intelligence
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- AI STATUS -->
+
+        <div class="ai-status">
+
+            <span></span>
+
+            <div>
+
+                <strong>
+                    AI Engine Online
+                </strong>
+
+                <small>
+                    Real-time monitoring
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav>
+
+
+            <a href="{{ url_for('dashboard') }}">
+
+                <i class="bi bi-grid-fill"></i>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="{{ url_for('analyze_page') }}">
+
+                <i class="bi bi-shield-check"></i>
+
+                Analyze Transaction
+
+            </a>
+
+
+            <a href="{{ url_for('transactions') }}"
+               class="active">
+
+                <i class="bi bi-arrow-left-right"></i>
+
+                Transactions
+
+            </a>
+
+
+            <a href="{{ url_for('alerts') }}">
+
+                <i class="bi bi-bell-fill"></i>
+
+                Fraud Alerts
+
+            </a>
+
+
+            <a href="{{ url_for('analytics') }}">
+
+                <i class="bi bi-bar-chart-fill"></i>
+
+                Analytics
+
+            </a>
+
+
+            <!-- IMPORTANT:
+                 Correct endpoint is transaction_map
+            -->
+
+            <a href="{{ url_for('transaction_map') }}">
+
+                <i class="bi bi-geo-alt-fill"></i>
+
+                Transaction Map
+
+            </a>
+
+
+            <a href="{{ url_for('assistant') }}">
+
+                <i class="bi bi-stars"></i>
+
+                AI Assistant
+
+            </a>
+
+
+            <a href="{{ url_for('profile') }}">
+
+                <i class="bi bi-person-circle"></i>
+
+                Profile
+
+            </a>
+
+
+        </nav>
+
+
+        <!-- LOGOUT -->
+
+        <div class="logout-area">
+
+            <a href="{{ url_for('logout') }}">
+
+                <i class="bi bi-box-arrow-right"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+
+            <div>
+
+                <span class="eyebrow">
+
+                    FRAUD INTELLIGENCE CENTER
+
+                </span>
+
+
+                <h2>
+
+                    Transaction History
+
+                </h2>
+
+
+                <p>
+
+                    Monitor, review and analyze all transactions
+                    processed by FraudShield AI.
+
+                </p>
+
+            </div>
+
+
+            <a href="{{ url_for('analyze_page') }}"
+               class="analyze-button">
+
+                <i class="bi bi-shield-plus"></i>
+
+                New Analysis
+
+            </a>
+
+
+        </header>
+
+
+
+        <!-- =================================================
+             SUMMARY
+             ================================================= -->
+
+        <section class="summary-grid">
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+
+                    <i class="bi bi-database-fill"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Total Transactions
+                    </span>
+
+
+                    <strong>
+                        {{ transactions|length }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="summary-card fraud">
+
+                <div class="summary-icon">
+
+                    <i class="bi bi-exclamation-octagon-fill"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Fraud
+                    </span>
+
+
+                    <strong>
+
+                        {{
+                            transactions
+                            |selectattr("prediction", "equalto", "Fraud")
+                            |list
+                            |length
+                        }}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="summary-card review">
+
+                <div class="summary-icon">
+
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Review
+                    </span>
+
+
+                    <strong>
+
+                        {{
+                            transactions
+                            |selectattr("prediction", "equalto", "Review")
+                            |list
+                            |length
+                        }}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="summary-card safe">
+
+                <div class="summary-icon">
+
+                    <i class="bi bi-shield-check"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Safe
+                    </span>
+
+
+                    <strong>
+
+                        {{
+                            transactions
+                            |selectattr("prediction", "equalto", "Safe")
+                            |list
+                            |length
+                        }}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             TRANSACTION PANEL
+             ================================================= -->
+
+        <section class="transactions-panel">
+
+
+            <div class="panel-header">
+
+
+                <div>
+
+                    <span class="eyebrow">
+
+                        TRANSACTION DATABASE
+
+                    </span>
+
+
+                    <h3>
+
+                        All Transactions
+
+                    </h3>
+
+                </div>
+
+
+
+                <div class="panel-actions">
+
+
+                    <div class="search-box">
+
+                        <i class="bi bi-search"></i>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search transactions..."
+                            onkeyup="searchTransactions()"
+                        >
+
+                    </div>
+
+
+                    <!-- IMPORTANT:
+                         Correct endpoint
+                    -->
+
+                    <a href="{{ url_for('transaction_map') }}"
+                       class="map-button">
+
+                        <i class="bi bi-geo-alt-fill"></i>
+
+                        Open Transaction Map
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 TABLE
+                 ================================================= -->
+
+            {% if transactions %}
+
+
+            <div class="table-wrapper">
+
+
+                <table id="transactionTable">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Transaction ID
+                            </th>
+
+                            <th>
+                                Customer
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                Location
+                            </th>
+
+                            <th>
+                                Risk
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% for transaction in transactions %}
+
+
+                        <tr>
+
+
+                            <!-- TRANSACTION ID -->
+
+                            <td>
+
+                                <span class="transaction-id">
+
+                                    {{ transaction.transaction_id }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- CUSTOMER -->
+
+                            <td>
+
+                                <div class="customer">
+
+                                    <div class="customer-avatar">
+
+                                        {{ transaction.customer_name[0]|upper }}
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <strong>
+
+                                            {{ transaction.customer_name }}
+
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- AMOUNT -->
+
+                            <td>
+
+                                <strong class="amount">
+
+                                    ₹{{ "%.2f"|format(transaction.amount) }}
+
+                                </strong>
+
+                            </td>
+
+
+                            <!-- TYPE -->
+
+                            <td>
+
+                                <span class="type-badge">
+
+                                    {{ transaction.transaction_type }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- LOCATION -->
+
+                            <td>
+
+                                <span class="location">
+
+                                    <i class="bi bi-geo-alt"></i>
+
+                                    {{ transaction.location }}
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- RISK -->
+
+                            <td>
+
+                                <div class="risk-cell">
+
+
+                                    <div class="risk-bar">
+
+                                        <div
+                                            class="risk-fill
+                                            {% if transaction.risk_score >= 70 %}
+                                                high
+                                            {% elif transaction.risk_score >= 40 %}
+                                                medium
+                                            {% else %}
+                                                low
+                                            {% endif %}"
+                                            style="width: {{ transaction.risk_score }}%;">
+                                        </div>
+
+                                    </div>
+
+
+                                    <span>
+
+                                        {{ transaction.risk_score }}%
+
+                                    </span>
+
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- STATUS -->
+
+                            <td>
+
+
+                                {% if transaction.prediction == "Fraud" %}
+
+                                    <span class="status fraud">
+
+                                        <i class="bi bi-exclamation-circle-fill"></i>
+
+                                        Fraud
+
+                                    </span>
+
+
+                                {% elif transaction.prediction == "Review" %}
+
+                                    <span class="status review">
+
+                                        <i class="bi bi-exclamation-triangle-fill"></i>
+
+                                        Review
+
+                                    </span>
+
+
+                                {% else %}
+
+                                    <span class="status safe">
+
+                                        <i class="bi bi-check-circle-fill"></i>
+
+                                        Safe
+
+                                    </span>
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                            <!-- ACTION -->
+
+                            <td>
+
+
+                                <a
+                                    href="{{ url_for('transaction_details', transaction_id=transaction.transaction_id) }}"
+                                    class="view-button"
+                                >
+
+                                    <i class="bi bi-eye"></i>
+
+                                    View
+
+                                </a>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+            {% else %}
+
+
+            <!-- =================================================
+                 EMPTY STATE
+                 ================================================= -->
+
+            <div class="empty-state">
+
+
+                <div class="empty-icon">
+
+                    <i class="bi bi-database"></i>
+
+                </div>
+
+
+                <h3>
+
+                    No Transactions Yet
+
+                </h3>
+
+
+                <p>
+
+                    No transactions have been analyzed yet.
+                    Start a new analysis to generate transaction
+                    intelligence.
+
+                </p>
+
+
+                <a href="{{ url_for('analyze_page') }}"
+                   class="analyze-button">
+
+                    <i class="bi bi-shield-plus"></i>
+
+                    Analyze First Transaction
+
+                </a>
+
+
+            </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             LOCATION INTELLIGENCE
+             ================================================= -->
+
+        <section class="location-card">
+
+
+            <div class="location-icon">
+
+                <i class="bi bi-geo-alt-fill"></i>
+
+            </div>
+
+
+            <div class="location-content">
+
+
+                <span class="eyebrow">
+
+                    LOCATION INTELLIGENCE
+
+                </span>
+
+
+                <h3>
+
+                    View Transaction Activity Map
+
+                </h3>
+
+
+                <p>
+
+                    Explore analyzed transactions by location,
+                    risk level and security status.
+
+                </p>
+
+
+                <!-- IMPORTANT:
+                     Correct Flask endpoint
+                -->
+
+                <a href="{{ url_for('transaction_map') }}"
+                   class="map-link">
+
+                    <i class="bi bi-map-fill"></i>
+
+                    Open Transaction Map
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             AI INSIGHT
+             ================================================= -->
+
+        <section class="insight-card">
+
+
+            <div class="insight-icon">
+
+                <i class="bi bi-stars"></i>
+
+            </div>
+
+
+            <div>
+
+
+                <span class="eyebrow">
+
+                    FRAUDSHIELD AI INSIGHT
+
+                </span>
+
+
+                <h3>
+
+                    Intelligent Transaction Monitoring
+
+                </h3>
+
+
+                <p>
+
+                    FraudShield AI continuously analyzes
+                    transaction patterns, risk scores, locations
+                    and customer behavior to identify suspicious
+                    activity.
+
+                </p>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             FOOTER
+             ================================================= -->
+
+        <footer>
+
+
+            <span>
+
+                FraudShield AI © 2026
+
+            </span>
+
+
+            <span>
+
+                SQLite Database Connected
+
+            </span>
+
+
+            <span class="online">
+
+                <span></span>
+
+                System Online
+
+            </span>
+
+
+        </footer>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     SEARCH SCRIPT
+     ===================================================== -->
+
+<script>
+
+function searchTransactions() {
+
+    const input =
+        document.getElementById("searchInput");
+
+    const filter =
+        input.value.toLowerCase();
+
+    const table =
+        document.getElementById("transactionTable");
+
+    if (!table) {
+        return;
+    }
+
+    const rows =
+        table
+        .getElementsByTagName("tbody")[0]
+        .getElementsByTagName("tr");
+
+
+    for (let i = 0; i < rows.length; i++) {
+
+        const rowText =
+            rows[i].textContent.toLowerCase();
+
+
+        if (rowText.includes(filter)) {
+
+            rows[i].style.display = "";
+
+        } else {
+
+            rows[i].style.display = "none";
+
+        }
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

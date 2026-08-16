@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FraudShield AI - Profile</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/profile.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+
+        <div class="brand">
+
+            <div class="brand-icon">
+
+                <i class="bi bi-shield-lock-fill"></i>
+
+            </div>
+
+
+            <div>
+
+                <h1>
+                    FraudShield <span>AI</span>
+                </h1>
+
+                <small>
+                    Banking Intelligence
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="ai-status">
+
+            <span></span>
+
+            <div>
+
+                <strong>
+                    AI Engine Online
+                </strong>
+
+                <small>
+                    Security monitoring active
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+
+            <a href="{{ url_for('dashboard') }}">
+
+                <i class="bi bi-grid-fill"></i>
+
+                Dashboard
+
+            </a>
+
+
+            <a href="{{ url_for('analyze_page') }}">
+
+                <i class="bi bi-shield-check"></i>
+
+                Analyze Transaction
+
+            </a>
+
+
+            <a href="{{ url_for('transactions') }}">
+
+                <i class="bi bi-arrow-left-right"></i>
+
+                Transactions
+
+            </a>
+
+
+            <a href="{{ url_for('alerts') }}">
+
+                <i class="bi bi-bell-fill"></i>
+
+                Fraud Alerts
+
+            </a>
+
+
+            <a href="{{ url_for('analytics') }}">
+
+                <i class="bi bi-bar-chart-fill"></i>
+
+                Analytics
+
+            </a>
+
+
+            <a href="{{ url_for('assistant') }}">
+
+                <i class="bi bi-stars"></i>
+
+                AI Assistant
+
+            </a>
+
+
+            <a href="{{ url_for('profile') }}"
+               class="active">
+
+                <i class="bi bi-person-circle"></i>
+
+                Profile
+
+            </a>
+
+
+        </nav>
+
+
+        <div class="logout-area">
+
+            <a href="{{ url_for('logout') }}">
+
+                <i class="bi bi-box-arrow-right"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main class="main">
+
+
+        <!-- =================================================
+             TOP BAR
+             ================================================= -->
+
+        <header class="topbar">
+
+            <div>
+
+                <span class="eyebrow">
+                    ACCOUNT CENTER
+                </span>
+
+                <h2>
+                    Profile & Security
+                </h2>
+
+                <p>
+                    Manage your FraudShield administrator profile.
+                </p>
+
+            </div>
+
+
+            <div class="system-badge">
+
+                <span></span>
+
+                SYSTEM SECURE
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PROFILE HERO
+             ================================================= -->
+
+        <section class="profile-hero">
+
+
+            <div class="avatar-large">
+
+                {{ username[0]|upper }}
+
+            </div>
+
+
+            <div class="profile-identity">
+
+                <span class="role-label">
+                    SECURITY ADMINISTRATOR
+                </span>
+
+                <h1>
+                    {{ username }}
+                </h1>
+
+                <p>
+                    FraudShield AI Security Operations
+                </p>
+
+            </div>
+
+
+            <div class="profile-status">
+
+                <span class="status-dot"></span>
+
+                Active Account
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             INFORMATION GRID
+             ================================================= -->
+
+        <section class="content-grid">
+
+
+            <!-- ACCOUNT INFORMATION -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            ACCOUNT
+                        </span>
+
+                        <h3>
+                            Account Information
+                        </h3>
+
+                    </div>
+
+                    <div class="header-icon purple">
+
+                        <i class="bi bi-person-badge"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-list">
+
+
+                    <div class="info-item">
+
+                        <div class="info-icon">
+
+                            <i class="bi bi-person"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Username
+                            </span>
+
+                            <strong>
+                                {{ username }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-icon">
+
+                            <i class="bi bi-person-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Role
+                            </span>
+
+                            <strong>
+                                Security Administrator
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-icon">
+
+                            <i class="bi bi-shield-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Account Status
+                            </span>
+
+                            <strong class="success-text">
+                                Active
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <div class="info-icon">
+
+                            <i class="bi bi-calendar-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span>
+                                Access Level
+                            </span>
+
+                            <strong>
+                                Full Monitoring Access
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SECURITY STATUS -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            SECURITY
+                        </span>
+
+                        <h3>
+                            Protection Status
+                        </h3>
+
+                    </div>
+
+                    <div class="header-icon green">
+
+                        <i class="bi bi-shield-fill-check"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="security-list">
+
+
+                    <div class="security-item">
+
+                        <div class="security-status-icon green">
+
+                            <i class="bi bi-check-lg"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                AI Fraud Detection
+                            </strong>
+
+                            <span>
+                                Monitoring system active
+                            </span>
+
+                        </div>
+
+                        <b>
+                            Active
+                        </b>
+
+                    </div>
+
+
+                    <div class="security-item">
+
+                        <div class="security-status-icon green">
+
+                            <i class="bi bi-database-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Database
+                            </strong>
+
+                            <span>
+                                SQLite connection operational
+                            </span>
+
+                        </div>
+
+                        <b>
+                            Connected
+                        </b>
+
+                    </div>
+
+
+                    <div class="security-item">
+
+                        <div class="security-status-icon green">
+
+                            <i class="bi bi-bell-fill"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Fraud Alerts
+                            </strong>
+
+                            <span>
+                                Alert engine monitoring
+                            </span>
+
+                        </div>
+
+                        <b>
+                            Active
+                        </b>
+
+                    </div>
+
+
+                    <div class="security-item">
+
+                        <div class="security-status-icon green">
+
+                            <i class="bi bi-lock-fill"></i>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Session Security
+                            </strong>
+
+                            <span>
+                                Protected administrator session
+                            </span>
+
+                        </div>
+
+                        <b>
+                            Secure
+                        </b>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             SECURITY CENTER
+             ================================================= -->
+
+        <section class="security-center">
+
+
+            <div class="security-center-header">
+
+                <div class="security-center-icon">
+
+                    <i class="bi bi-shield-lock-fill"></i>
+
+                </div>
+
+
+                <div>
+
+                    <span class="eyebrow">
+                        SECURITY CENTER
+                    </span>
+
+                    <h3>
+                        FraudShield Protection Layer
+                    </h3>
+
+                    <p>
+                        Your application security components
+                        are currently operational.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="security-metrics">
+
+
+                <div class="metric">
+
+                    <div class="metric-icon purple">
+
+                        <i class="bi bi-cpu-fill"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            AI Engine
+                        </span>
+
+                        <strong>
+                            ONLINE
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <div class="metric-icon blue">
+
+                        <i class="bi bi-database-fill-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Database
+                        </span>
+
+                        <strong>
+                            ONLINE
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <div class="metric-icon green">
+
+                        <i class="bi bi-broadcast"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Monitoring
+                        </span>
+
+                        <strong>
+                            LIVE
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <div class="metric-icon orange">
+
+                        <i class="bi bi-bell-fill"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Alerts
+                        </span>
+
+                        <strong>
+                            ACTIVE
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             LOGOUT
+             ================================================= -->
+
+        <section class="logout-card">
+
+            <div>
+
+                <div class="logout-icon">
+
+                    <i class="bi bi-box-arrow-right"></i>
+
+                </div>
+
+                <div>
+
+                    <h3>
+                        End Administrator Session
+                    </h3>
+
+                    <p>
+                        Log out of your current FraudShield session.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <a href="{{ url_for('logout') }}">
+
+                <i class="bi bi-box-arrow-right"></i>
+
+                Logout
+
+            </a>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FOOTER
+             ================================================= -->
+
+        <footer>
+
+            <span>
+                FraudShield AI © 2026
+            </span>
+
+            <span>
+                Secure Banking Intelligence Platform
+            </span>
+
+            <span class="online">
+
+                <span></span>
+
+                System Online
+
+            </span>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
