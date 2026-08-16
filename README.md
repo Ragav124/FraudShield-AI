@@ -290,8 +290,6 @@ A **Review** result means the transaction has been identified as potentially sus
 
 The exact classification is determined by the application's fraud detection logic and risk assessment model.
 
----
-
 ## Project Status
 
 **Completed — Working Prototype**
@@ -341,3 +339,8 @@ The system helps users analyze transactions, identify suspicious activity, under
 
 **FraudShield AI — AI-Powered Transaction Fraud Detection System**
 
+
+
+## Live Demo
+
+[Open FraudShield AI](https://fraudshield-ai-ome5.onrender.com)
