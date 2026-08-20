@@ -3,7 +3,6 @@
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>FraudShield AI | Secure Login</title>
@@ -38,9 +37,8 @@
 
 <body class="login-page">
 
-    <!-- Animated Background -->
+    <!-- Background -->
     <div class="background-animation">
-
         <span class="circle circle-one"></span>
         <span class="circle circle-two"></span>
         <span class="circle circle-three"></span>
@@ -48,16 +46,16 @@
         <span class="grid-line line-one"></span>
         <span class="grid-line line-two"></span>
         <span class="grid-line line-three"></span>
-
     </div>
 
 
-    <!-- Main Login Container -->
+    <!-- Main Container -->
     <main class="login-container">
 
-        <!-- Left Information Section -->
+        <!-- LEFT SIDE -->
         <section class="login-info">
 
+            <!-- Brand -->
             <div class="brand">
 
                 <div class="brand-logo">
@@ -65,13 +63,19 @@
                 </div>
 
                 <div>
-                    <h1>FraudShield <span>AI</span></h1>
-                    <p>Intelligent Banking Security</p>
+                    <h1>
+                        FraudShield <span>AI</span>
+                    </h1>
+
+                    <p>
+                        Intelligent Banking Security
+                    </p>
                 </div>
 
             </div>
 
 
+            <!-- Hero -->
             <div class="hero-content">
 
                 <div class="security-badge">
@@ -93,7 +97,7 @@
             </div>
 
 
-            <!-- Security Features -->
+            <!-- Features -->
             <div class="security-features">
 
                 <div class="feature-item">
@@ -140,6 +144,7 @@
             </div>
 
 
+            <!-- Footer Features -->
             <div class="login-footer-info">
 
                 <div>
@@ -162,10 +167,11 @@
         </section>
 
 
-        <!-- Login Card -->
+        <!-- RIGHT SIDE -->
         <section class="login-panel">
 
             <div class="login-card">
+
 
                 <!-- Mobile Brand -->
                 <div class="mobile-brand">
@@ -175,20 +181,28 @@
                     </div>
 
                     <div>
-                        <h1>FraudShield <span>AI</span></h1>
-                        <p>Banking Security Platform</p>
+                        <h1>
+                            FraudShield <span>AI</span>
+                        </h1>
+
+                        <p>
+                            Banking Security Platform
+                        </p>
                     </div>
 
                 </div>
 
 
+                <!-- Heading -->
                 <div class="login-heading">
 
                     <div class="login-icon">
                         <i class="bi bi-person-lock"></i>
                     </div>
 
-                    <h2>Welcome back</h2>
+                    <h2>
+                        Welcome back
+                    </h2>
 
                     <p>
                         Sign in to access your fraud intelligence dashboard.
@@ -197,14 +211,16 @@
                 </div>
 
 
-                <!-- Error Message -->
+                <!-- Error -->
                 {% if error %}
 
                 <div class="login-error">
 
                     <i class="bi bi-exclamation-triangle-fill"></i>
 
-                    <span>{{ error }}</span>
+                    <span>
+                        {{ error }}
+                    </span>
 
                 </div>
 
@@ -222,7 +238,7 @@
                     <div class="form-group">
 
                         <label for="username">
-                            Username or Email
+                            Username
                         </label>
 
                         <div class="input-wrapper">
@@ -285,7 +301,7 @@
                     </div>
 
 
-                    <!-- Remember Me -->
+                    <!-- Remember -->
                     <div class="login-options">
 
                         <label class="remember-me">
@@ -297,7 +313,9 @@
 
                             <span class="custom-checkbox"></span>
 
-                            <span>Remember me</span>
+                            <span>
+                                Remember me
+                            </span>
 
                         </label>
 
@@ -327,21 +345,38 @@
                 </form>
 
 
-                <!-- Demo Information -->
-                <div class="demo-info">
+                <!-- SIGN UP -->
+                <div
+                    style="
+                        text-align:center;
+                        margin-top:24px;
+                        padding-top:20px;
+                        border-top:1px solid rgba(255,255,255,0.08);
+                    "
+                >
 
-                    <div class="demo-title">
-
-                        <i class="bi bi-info-circle"></i>
-
-                        <span>Demo Access</span>
-
-                    </div>
-
-                    <p>
-                        For this project demo, enter any username
-                        and password to continue.
+                    <p
+                        style="
+                            margin:0 0 10px;
+                            color:#8f9bb8;
+                            font-size:14px;
+                        "
+                    >
+                        Don't have a FraudShield account?
                     </p>
+
+                    <a
+                        href="{{ url_for('signup') }}"
+                        style="
+                            color:#8b7cff;
+                            font-weight:600;
+                            text-decoration:none;
+                            font-size:15px;
+                        "
+                    >
+                        Create an Account
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
 
                 </div>
 
@@ -355,7 +390,9 @@
 
                     <div>
 
-                        <strong>FraudShield System Online</strong>
+                        <strong>
+                            FraudShield System Online
+                        </strong>
 
                         <small>
                             AI monitoring services are operational
@@ -363,13 +400,17 @@
 
                     </div>
 
-                    <i class="bi bi-check-circle-fill status-check"></i>
+                    <i
+                        class="bi bi-check-circle-fill status-check"
+                    ></i>
 
                 </div>
+
 
             </div>
 
 
+            <!-- Copyright -->
             <div class="copyright">
 
                 <span>
@@ -387,9 +428,10 @@
     </main>
 
 
-    <!-- Login JavaScript -->
+    <!-- JavaScript -->
     <script>
 
+        // Password visibility
         const passwordInput =
             document.getElementById("password");
 
@@ -397,42 +439,60 @@
             document.getElementById("passwordToggle");
 
 
-        passwordToggle.addEventListener("click", function () {
+        if (passwordToggle) {
 
-            const icon =
-                this.querySelector("i");
+            passwordToggle.addEventListener(
+                "click",
+                function () {
 
-            if (passwordInput.type === "password") {
+                    const icon =
+                        this.querySelector("i");
 
-                passwordInput.type = "text";
+                    if (
+                        passwordInput.type === "password"
+                    ) {
 
-                icon.classList.remove("bi-eye");
+                        passwordInput.type = "text";
 
-                icon.classList.add("bi-eye-slash");
+                        icon.classList.remove(
+                            "bi-eye"
+                        );
 
-                this.setAttribute(
-                    "aria-label",
-                    "Hide password"
-                );
+                        icon.classList.add(
+                            "bi-eye-slash"
+                        );
 
-            } else {
+                        this.setAttribute(
+                            "aria-label",
+                            "Hide password"
+                        );
 
-                passwordInput.type = "password";
+                    } else {
 
-                icon.classList.remove("bi-eye-slash");
+                        passwordInput.type = "password";
 
-                icon.classList.add("bi-eye");
+                        icon.classList.remove(
+                            "bi-eye-slash"
+                        );
 
-                this.setAttribute(
-                    "aria-label",
-                    "Show password"
-                );
+                        icon.classList.add(
+                            "bi-eye"
+                        );
 
-            }
+                        this.setAttribute(
+                            "aria-label",
+                            "Show password"
+                        );
 
-        });
+                    }
+
+                }
+            );
+
+        }
 
 
+        // Login loading animation
         const loginForm =
             document.getElementById("loginForm");
 
@@ -440,15 +500,36 @@
             document.getElementById("loginButton");
 
 
-        loginForm.addEventListener("submit", function () {
+        if (loginForm) {
 
-            loginButton.classList.add("loading");
+            loginForm.addEventListener(
+                "submit",
+                function () {
 
-            loginButton.querySelector(
-                ".button-text"
-            ).textContent = "Authenticating...";
+                    if (loginButton) {
 
-        });
+                        loginButton.classList.add(
+                            "loading"
+                        );
+
+                        const buttonText =
+                            loginButton.querySelector(
+                                ".button-text"
+                            );
+
+                        if (buttonText) {
+
+                            buttonText.textContent =
+                                "Authenticating...";
+
+                        }
+
+                    }
+
+                }
+            );
+
+        }
 
     </script>
 

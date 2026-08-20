@@ -10,6 +10,10 @@ from flask import (
 
 from database import (
     init_database,
+    create_user,
+    verify_user,
+    user_exists,
+    email_exists,
     save_transaction,
     save_fraud_alert,
     get_all_transactions,
@@ -55,11 +59,140 @@ def home():
 
 
 # =========================================================
+# SIGN UP
+# =========================================================
+
+@app.route("/signup", methods=["GET", "POST"])
+def signup():
+
+    if session.get("logged_in"):
+        return redirect(url_for("dashboard"))
+
+    if request.method == "POST":
+
+        username = request.form.get(
+            "username",
+            ""
+        ).strip()
+
+        email = request.form.get(
+            "email",
+            ""
+        ).strip()
+
+        password = request.form.get(
+            "password",
+            ""
+        ).strip()
+
+        confirm_password = request.form.get(
+            "confirm_password",
+            ""
+        ).strip()
+
+        # -------------------------------------------------
+        # VALIDATION
+        # -------------------------------------------------
+
+        if not username or not email or not password:
+
+            return render_template(
+                "signup.html",
+                error="Username, email and password are required."
+            )
+
+        if len(username) < 3:
+
+            return render_template(
+                "signup.html",
+                error="Username must contain at least 3 characters."
+            )
+
+        if "@" not in email or "." not in email:
+
+            return render_template(
+                "signup.html",
+                error="Please enter a valid email address."
+            )
+
+        if len(password) < 6:
+
+            return render_template(
+                "signup.html",
+                error="Password must contain at least 6 characters."
+            )
+
+        if password != confirm_password:
+
+            return render_template(
+                "signup.html",
+                error="Passwords do not match."
+            )
+
+        # -------------------------------------------------
+        # CHECK EXISTING USERNAME
+        # -------------------------------------------------
+
+        if user_exists(username):
+
+            return render_template(
+                "signup.html",
+                error="Username already exists. Please choose another username."
+            )
+
+        # -------------------------------------------------
+        # CHECK EXISTING EMAIL
+        # -------------------------------------------------
+
+        if email_exists(email):
+
+            return render_template(
+                "signup.html",
+                error="Email address is already registered."
+            )
+
+        # -------------------------------------------------
+        # CREATE ACCOUNT
+        # -------------------------------------------------
+
+        created = create_user(
+            username,
+            email,
+            password
+        )
+
+        if not created:
+
+            return render_template(
+                "signup.html",
+                error="Unable to create the account. Please try again."
+            )
+
+        # -------------------------------------------------
+        # ACCOUNT CREATED
+        # -------------------------------------------------
+
+        return redirect(
+            url_for(
+                "login",
+                registered="success"
+            )
+        )
+
+    return render_template(
+        "signup.html"
+    )
+
+
+# =========================================================
 # LOGIN
 # =========================================================
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+
+    if session.get("logged_in"):
+        return redirect(url_for("dashboard"))
 
     if request.method == "POST":
 
@@ -73,19 +206,40 @@ def login():
             ""
         ).strip()
 
-        if username == "admin" and password == "admin123":
+        # -------------------------------------------------
+        # CHECK LOGIN
+        # -------------------------------------------------
+
+        user = verify_user(
+            username,
+            password
+        )
+
+        if user:
 
             session["logged_in"] = True
-            session["username"] = username
 
-            return redirect(url_for("dashboard"))
+            session["username"] = user["username"]
+
+            session["email"] = user["email"]
+
+            return redirect(
+                url_for("dashboard")
+            )
 
         return render_template(
             "login.html",
-            error="Invalid username or password"
+            error="Invalid username or password."
         )
 
-    return render_template("login.html")
+    registered = request.args.get(
+        "registered"
+    )
+
+    return render_template(
+        "login.html",
+        registered=registered
+    )
 
 
 # =========================================================
@@ -97,7 +251,9 @@ def logout():
 
     session.clear()
 
-    return redirect(url_for("login"))
+    return redirect(
+        url_for("login")
+    )
 
 
 # =========================================================
@@ -137,7 +293,9 @@ def analyze_page():
     if not session.get("logged_in"):
         return redirect(url_for("login"))
 
-    return render_template("analyze.html")
+    return render_template(
+        "analyze.html"
+    )
 
 
 # =========================================================
@@ -156,13 +314,16 @@ def predict():
     ).strip()
 
     try:
+
         amount = float(
             request.form.get(
                 "amount",
                 0
             )
         )
+
     except (ValueError, TypeError):
+
         amount = 0
 
     transaction_type = request.form.get(
@@ -186,33 +347,42 @@ def predict():
     )
 
     try:
+
         previous_transactions = int(
             request.form.get(
                 "previous_transactions",
                 0
             ) or 0
         )
+
     except (ValueError, TypeError):
+
         previous_transactions = 0
 
     try:
+
         account_age_months = int(
             request.form.get(
                 "account_age",
                 0
             ) or 0
         )
+
     except (ValueError, TypeError):
+
         account_age_months = 0
 
     try:
+
         transaction_frequency = float(
             request.form.get(
                 "frequency",
                 0
             ) or 0
         )
+
     except (ValueError, TypeError):
+
         transaction_frequency = 0
 
     international = request.form.get(
@@ -249,29 +419,46 @@ def predict():
     if transaction_time:
 
         try:
+
             transaction_hour = int(
                 transaction_time.split(":")[0]
             )
+
         except (ValueError, IndexError):
+
             transaction_hour = 12
 
     # =====================================================
-    # DEVICE FEATURE
+    # DEVICE
     # =====================================================
 
-    is_new_device = 1 if device == "Tablet" else 0
+    if device == "Tablet":
+
+        is_new_device = 1
+
+    else:
+
+        is_new_device = 0
 
     # =====================================================
-    # INTERNATIONAL FEATURE
+    # INTERNATIONAL
     # =====================================================
 
-    is_international = 1 if international == "Yes" else 0
+    if international == "Yes":
+
+        is_international = 1
+
+    else:
+
+        is_international = 0
 
     # =====================================================
     # ACCOUNT AGE
     # =====================================================
 
-    account_age_days = account_age_months * 30
+    account_age_days = (
+        account_age_months * 30
+    )
 
     # =====================================================
     # ML INPUT
@@ -281,9 +468,11 @@ def predict():
 
         "amount": amount,
 
-        "transaction_hour": transaction_hour,
+        "transaction_hour":
+            transaction_hour,
 
-        "is_new_device": is_new_device,
+        "is_new_device":
+            is_new_device,
 
         "previous_transactions":
             previous_transactions,
@@ -296,6 +485,7 @@ def predict():
 
         "is_international":
             is_international
+
     }
 
     # =====================================================
@@ -350,54 +540,74 @@ def predict():
     reasons = []
 
     if amount >= 50000:
+
         reasons.append(
             "High transaction amount"
         )
 
     if transaction_hour <= 5:
+
         reasons.append(
             "Transaction occurred during unusual hours"
         )
 
     if is_new_device == 1:
+
         reasons.append(
             "Transaction from an unusual device"
         )
 
     if previous_transactions <= 3:
+
         reasons.append(
             "Very limited previous transaction history"
         )
 
     if account_age_days <= 30:
+
         reasons.append(
             "Recently created account"
         )
 
     if transaction_frequency >= 15:
+
         reasons.append(
             "High transaction frequency"
         )
 
     if is_international == 1:
+
         reasons.append(
             "International transaction"
         )
 
     if not reasons:
+
         reasons.append(
             "Transaction pattern appears normal"
         )
 
     # =====================================================
-    # CREATE TRANSACTION ID
+    # TRANSACTION ID
     # =====================================================
 
     transaction_id = (
+
         "TXN-"
-        + datetime.now().strftime("%Y%m%d%H%M%S")
+
+        + datetime.now().strftime(
+            "%Y%m%d%H%M%S"
+        )
+
         + "-"
-        + str(random.randint(100, 999))
+
+        + str(
+            random.randint(
+                100,
+                999
+            )
+        )
+
     )
 
     # =====================================================
@@ -422,11 +632,14 @@ def predict():
 
             device=device,
 
-            previous_transactions=previous_transactions,
+            previous_transactions=
+                previous_transactions,
 
-            account_age=account_age_months,
+            account_age=
+                account_age_months,
 
-            transaction_frequency=transaction_frequency,
+            transaction_frequency=
+                transaction_frequency,
 
             international=international,
 
@@ -436,7 +649,10 @@ def predict():
 
             prediction=prediction,
 
-            reasons=" | ".join(reasons)
+            reasons=" | ".join(
+                reasons
+            )
+
         )
 
     except Exception as error:
@@ -465,17 +681,21 @@ def predict():
 
             transaction_id=transaction_id,
 
-            alert_type="AI Fraud Detection",
+            alert_type=
+                "AI Fraud Detection",
 
             message=(
+
                 f"FraudShield AI detected "
                 f"a high-risk transaction for "
                 f"{customer_name}. "
                 f"Risk score: "
                 f"{risk_score}/100."
+
             ),
 
             severity="High"
+
         )
 
     elif prediction == "Review":
@@ -484,22 +704,26 @@ def predict():
 
             transaction_id=transaction_id,
 
-            alert_type="AI Transaction Review",
+            alert_type=
+                "AI Transaction Review",
 
             message=(
+
                 f"FraudShield AI marked "
                 f"the transaction for "
                 f"{customer_name} "
                 f"for additional review. "
                 f"Risk score: "
                 f"{risk_score}/100."
+
             ),
 
             severity="Medium"
+
         )
 
     # =====================================================
-    # RESULT PAGE
+    # RESULT
     # =====================================================
 
     return render_template(
@@ -523,6 +747,7 @@ def predict():
         prediction=prediction,
 
         reasons=reasons
+
     )
 
 
@@ -581,6 +806,7 @@ def transaction_details(transaction_id):
         transaction=transaction,
 
         reasons=reasons
+
     )
 
 
@@ -623,6 +849,7 @@ def analytics():
         statistics=statistics,
 
         transactions=transactions_data
+
     )
 
 
@@ -643,6 +870,7 @@ def transaction_map():
         "map.html",
 
         transactions=transactions_data
+
     )
 
 
@@ -698,6 +926,7 @@ def map_data():
 
             "created_at":
                 transaction["created_at"]
+
         })
 
     return jsonify({
@@ -705,11 +934,12 @@ def map_data():
         "success": True,
 
         "transactions": data
+
     })
 
 
 # =========================================================
-# AEGIS AI ASSISTANT PAGE
+# AI ASSISTANT PAGE
 # =========================================================
 
 @app.route("/assistant")
@@ -727,14 +957,13 @@ def assistant():
 
         "assistant.html",
 
-        username=username,
+        username=username
 
-        assistant_name="Aegis"
     )
 
 
 # =========================================================
-# AEGIS AI ASSISTANT API
+# AI ASSISTANT API
 # =========================================================
 
 @app.route(
@@ -774,10 +1003,6 @@ def assistant_api():
 
         })
 
-    # =====================================================
-    # GET TRANSACTION DATA
-    # =====================================================
-
     transactions_data = get_all_transactions()
 
     total = len(
@@ -785,27 +1010,51 @@ def assistant_api():
     )
 
     fraud_transactions = [
+
         transaction
-        for transaction in transactions_data
-        if transaction["prediction"] == "Fraud"
+
+        for transaction
+        in transactions_data
+
+        if transaction["prediction"]
+        == "Fraud"
+
     ]
 
     review_transactions = [
+
         transaction
-        for transaction in transactions_data
-        if transaction["prediction"] == "Review"
+
+        for transaction
+        in transactions_data
+
+        if transaction["prediction"]
+        == "Review"
+
     ]
 
     safe_transactions = [
+
         transaction
-        for transaction in transactions_data
-        if transaction["prediction"] == "Safe"
+
+        for transaction
+        in transactions_data
+
+        if transaction["prediction"]
+        == "Safe"
+
     ]
 
     high_risk_transactions = [
+
         transaction
-        for transaction in transactions_data
-        if str(transaction["risk_level"]).upper() == "HIGH"
+
+        for transaction
+        in transactions_data
+
+        if transaction["risk_level"]
+        == "HIGH"
+
     ]
 
     fraud_count = len(
@@ -824,42 +1073,50 @@ def assistant_api():
         high_risk_transactions
     )
 
-    # =====================================================
-    # TOTAL AMOUNT
-    # =====================================================
-
     total_amount = sum(
-        float(transaction["amount"] or 0)
-        for transaction in transactions_data
-    )
 
-    # =====================================================
-    # FRAUD AMOUNT
-    # =====================================================
+        float(
+            transaction["amount"] or 0
+        )
+
+        for transaction
+        in transactions_data
+
+    )
 
     fraud_amount = sum(
-        float(transaction["amount"] or 0)
-        for transaction in fraud_transactions
-    )
 
-    # =====================================================
-    # REVIEW AMOUNT
-    # =====================================================
+        float(
+            transaction["amount"] or 0
+        )
+
+        for transaction
+        in fraud_transactions
+
+    )
 
     review_amount = sum(
-        float(transaction["amount"] or 0)
-        for transaction in review_transactions
-    )
 
-    # =====================================================
-    # AVERAGE RISK
-    # =====================================================
+        float(
+            transaction["amount"] or 0
+        )
+
+        for transaction
+        in review_transactions
+
+    )
 
     if total > 0:
 
         average_risk = sum(
-            float(transaction["risk_score"] or 0)
-            for transaction in transactions_data
+
+            float(
+                transaction["risk_score"] or 0
+            )
+
+            for transaction
+            in transactions_data
+
         ) / total
 
         average_risk = round(
@@ -871,35 +1128,28 @@ def assistant_api():
 
         average_risk = 0
 
-    # =====================================================
-    # HIGHEST RISK TRANSACTION
-    # =====================================================
-
     highest_risk = None
 
     if transactions_data:
 
         highest_risk = max(
+
             transactions_data,
+
             key=lambda transaction:
                 float(
                     transaction["risk_score"] or 0
                 )
-        )
 
-    # =====================================================
-    # MOST RECENT TRANSACTION
-    # =====================================================
+        )
 
     latest_transaction = None
 
     if transactions_data:
 
-        latest_transaction = transactions_data[0]
-
-    # =====================================================
-    # CUSTOMER SEARCH
-    # =====================================================
+        latest_transaction = (
+            transactions_data[0]
+        )
 
     customer_match = None
 
@@ -916,13 +1166,7 @@ def assistant_api():
             break
 
     # =====================================================
-    # RESPONSE LOGIC
-    # =====================================================
-
-    response = ""
-
-    # =====================================================
-    # GREETING
+    # RESPONSE
     # =====================================================
 
     if (
@@ -950,11 +1194,8 @@ def assistant_api():
 
             "Ask me anything about your "
             "FraudShield transaction data."
-        )
 
-    # =====================================================
-    # SECURITY SUMMARY
-    # =====================================================
+        )
 
     elif (
         "security summary" in message
@@ -968,20 +1209,29 @@ def assistant_api():
             "FraudShield AI Security Summary\n\n"
 
             f"Total transactions: {total}\n"
-            f"Fraud transactions: {fraud_count}\n"
-            f"Transactions for review: {review_count}\n"
-            f"Safe transactions: {safe_count}\n"
-            f"High-risk transactions: {high_risk_count}\n"
-            f"Average risk score: {average_risk}%\n"
-            f"Total transaction value: ₹{total_amount:,.2f}\n\n"
+
+            f"Fraud transactions: "
+            f"{fraud_count}\n"
+
+            f"Transactions for review: "
+            f"{review_count}\n"
+
+            f"Safe transactions: "
+            f"{safe_count}\n"
+
+            f"High-risk transactions: "
+            f"{high_risk_count}\n"
+
+            f"Average risk score: "
+            f"{average_risk}%\n"
+
+            f"Total transaction value: "
+            f"₹{total_amount:,.2f}\n\n"
 
             "The AI continuously evaluates "
             "transaction behavior and risk indicators."
-        )
 
-    # =====================================================
-    # FRAUD COUNT
-    # =====================================================
+        )
 
     elif (
         "fraud" in message
@@ -1001,11 +1251,8 @@ def assistant_api():
 
             f"Total value involved: "
             f"₹{fraud_amount:,.2f}."
-        )
 
-    # =====================================================
-    # FRAUD AMOUNT
-    # =====================================================
+        )
 
     elif (
         "fraud amount" in message
@@ -1018,11 +1265,8 @@ def assistant_api():
             f"The total value of transactions "
             f"classified as fraud is "
             f"₹{fraud_amount:,.2f}."
-        )
 
-    # =====================================================
-    # HIGH RISK
-    # =====================================================
+        )
 
     elif (
         "high risk" in message
@@ -1038,6 +1282,7 @@ def assistant_api():
                 f"high-risk transaction(s).\n\n"
 
                 f"Highest recorded risk:\n"
+
                 f"Customer: "
                 f"{highest_risk['customer_name']}\n"
 
@@ -1049,6 +1294,7 @@ def assistant_api():
 
                 f"Status: "
                 f"{highest_risk['prediction']}"
+
             )
 
         else:
@@ -1057,10 +1303,6 @@ def assistant_api():
                 "There are currently no "
                 "high-risk transactions."
             )
-
-    # =====================================================
-    # SAFE COUNT
-    # =====================================================
 
     elif (
         "safe" in message
@@ -1077,11 +1319,8 @@ def assistant_api():
             f"There are {safe_count} "
             f"safe transaction(s) "
             f"in the database."
-        )
 
-    # =====================================================
-    # REVIEW COUNT
-    # =====================================================
+        )
 
     elif (
         "review" in message
@@ -1101,11 +1340,8 @@ def assistant_api():
 
             f"Review transaction value: "
             f"₹{review_amount:,.2f}."
-        )
 
-    # =====================================================
-    # TOTAL TRANSACTIONS
-    # =====================================================
+        )
 
     elif (
         "total transaction" in message
@@ -1120,11 +1356,8 @@ def assistant_api():
 
             f"Total transaction value: "
             f"₹{total_amount:,.2f}."
-        )
 
-    # =====================================================
-    # TOTAL AMOUNT
-    # =====================================================
+        )
 
     elif (
         "total amount" in message
@@ -1137,11 +1370,8 @@ def assistant_api():
             f"The total value of all analyzed "
             f"transactions is "
             f"₹{total_amount:,.2f}."
-        )
 
-    # =====================================================
-    # AVERAGE RISK
-    # =====================================================
+        )
 
     elif (
         "average risk" in message
@@ -1153,11 +1383,8 @@ def assistant_api():
 
             f"The current average transaction "
             f"risk score is {average_risk}%."
-        )
 
-    # =====================================================
-    # LATEST TRANSACTION
-    # =====================================================
+        )
 
     elif (
         "latest transaction" in message
@@ -1185,6 +1412,7 @@ def assistant_api():
 
                 f"Status: "
                 f"{latest_transaction['prediction']}"
+
             )
 
         else:
@@ -1193,10 +1421,6 @@ def assistant_api():
                 "There are no transactions "
                 "in the database yet."
             )
-
-    # =====================================================
-    # CUSTOMER INFORMATION
-    # =====================================================
 
     elif customer_match:
 
@@ -1225,11 +1449,8 @@ def assistant_api():
 
             f"Status: "
             f"{customer_match['prediction']}"
-        )
 
-    # =====================================================
-    # WHAT CAN YOU DO
-    # =====================================================
+        )
 
     elif (
         "what can you do" in message
@@ -1252,24 +1473,18 @@ def assistant_api():
             "• Total transaction value\n"
             "• Latest transaction\n"
             "• Customer transaction details\n"
-            "• Overall security status\n\n"
+            "• Overall security status"
 
-            "For example, ask:\n"
-            "\"Give me a security summary\""
         )
-
-    # =====================================================
-    # DEFAULT RESPONSE
-    # =====================================================
 
     else:
 
         response = (
 
-            "I understand that you're asking about "
-            "FraudShield security data.\n\n"
+            "I can help you analyze your "
+            "FraudShield transaction data.\n\n"
 
-            "Try asking me something like:\n\n"
+            "Try asking:\n\n"
 
             "• How many fraud transactions are there?\n"
             "• How many safe transactions?\n"
@@ -1278,15 +1493,9 @@ def assistant_api():
             "• What is the average risk score?\n"
             "• What is the total transaction value?\n"
             "• What is the latest transaction?\n"
-            "• Give me a security summary.\n\n"
+            "• Give me a security summary."
 
-            "I can analyze the transaction data "
-            "stored in your FraudShield database."
         )
-
-    # =====================================================
-    # RETURN RESPONSE
-    # =====================================================
 
     return jsonify({
 
@@ -1311,7 +1520,9 @@ def assistant_api():
             "average_risk": average_risk,
 
             "total_amount": total_amount
+
         }
+
     })
 
 
@@ -1330,11 +1541,19 @@ def profile():
         "admin"
     )
 
+    email = session.get(
+        "email",
+        ""
+    )
+
     return render_template(
 
         "profile.html",
 
-        username=username
+        username=username,
+
+        email=email
+
     )
 
 
@@ -1361,6 +1580,7 @@ def health():
 
         "ai_assistant":
             "Aegis AI"
+
     })
 
 
@@ -1395,6 +1615,10 @@ if __name__ == "__main__":
     )
 
     print(
+        "Authentication : SIGNUP + LOGIN"
+    )
+
+    print(
         "AI Assistant   : AEGIS READY"
     )
 
@@ -1410,20 +1634,6 @@ if __name__ == "__main__":
 
     print(
         "http://127.0.0.1:5000"
-    )
-
-    print()
-
-    print(
-        "Demo Login"
-    )
-
-    print(
-        "Username : admin"
-    )
-
-    print(
-        "Password : admin123"
     )
 
     print()

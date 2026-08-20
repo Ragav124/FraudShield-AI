@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FraudShield AI | Create Account</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(89, 75, 255, 0.20), transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(0, 200, 255, 0.12), transparent 30%),
+                #050816;
+            color: #ffffff;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .signup-container {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 680px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            background: rgba(10, 16, 35, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+        }
+
+        /* LEFT SIDE */
+
+        .left-section {
+            padding: 70px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(55, 45, 160, 0.20),
+                    rgba(5, 8, 22, 0.10)
+                );
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 55px;
+        }
+
+        .brand-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(
+                135deg,
+                #604cff,
+                #8d5cff
+            );
+            font-size: 27px;
+            box-shadow: 0 10px 30px rgba(91, 73, 255, 0.35);
+        }
+
+        .brand-name {
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .brand-name span {
+            color: #8b7cff;
+        }
+
+        .brand-subtitle {
+            color: #7f8aa8;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            width: fit-content;
+            padding: 9px 15px;
+            border-radius: 30px;
+            background: rgba(20, 180, 120, 0.08);
+            border: 1px solid rgba(20, 220, 140, 0.20);
+            color: #61e5a5;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #25d47b;
+            box-shadow: 0 0 10px #25d47b;
+        }
+
+        .left-section h1 {
+            font-size: 54px;
+            line-height: 1.05;
+            margin: 0 0 25px;
+            font-weight: 750;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg,
+                #ffffff,
+                #8271ff,
+                #25bdf4
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .description {
+            color: #9ba6c1;
+            font-size: 17px;
+            line-height: 1.7;
+            max-width: 620px;
+            margin-bottom: 35px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .feature {
+            padding: 20px;
+            border-radius: 17px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .feature-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(100, 83, 255, 0.15);
+            color: #9386ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .feature-text {
+            font-size: 11px;
+            color: #78839f;
+            line-height: 1.5;
+        }
+
+        /* RIGHT SIDE */
+
+        .right-section {
+            padding: 55px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(12, 19, 39, 0.92);
+        }
+
+        .signup-card {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .signup-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            background: rgba(100, 80, 255, 0.15);
+            color: #9487ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .signup-card h2 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .signup-card > p {
+            color: #8792ae;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-label {
+            color: #d8dded;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .input-group-custom {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 17px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #69748f;
+            z-index: 5;
+        }
+
+        .form-control {
+            height: 55px;
+            padding-left: 48px;
+            padding-right: 45px;
+            color: #ffffff;
+            background: #111a34;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 13px;
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #5f6b86;
+        }
+
+        .form-control:focus {
+            background: #111a34;
+            color: #ffffff;
+            border-color: #6758ff;
+            box-shadow: 0 0 0 3px rgba(103, 88, 255, 0.12);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #69748f;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .password-toggle:hover {
+            color: #9b8fff;
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 8px 0 25px;
+            color: #7f8aa5;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .terms input {
+            margin-top: 3px;
+            accent-color: #695aff;
+        }
+
+        .terms a {
+            color: #9184ff;
+            text-decoration: none;
+        }
+
+        .signup-button {
+            width: 100%;
+            height: 56px;
+            border: none;
+            border-radius: 13px;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            background: linear-gradient(
+                90deg,
+                #6354ff,
+                #785eff
+            );
+            box-shadow: 0 12px 30px rgba(89, 72, 255, 0.25);
+            transition: 0.2s;
+        }
+
+        .signup-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 35px rgba(89, 72, 255, 0.35);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #7f8aa5;
+            font-size: 13px;
+        }
+
+        .login-link a {
+            color: #9588ff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .security-note {
+            margin-top: 28px;
+            padding: 15px;
+            border-radius: 13px;
+            border: 1px solid rgba(50, 220, 150, 0.12);
+            background: rgba(20, 180, 120, 0.035);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .security-note i {
+            color: #4fe09b;
+            font-size: 18px;
+        }
+
+        .security-note strong {
+            display: block;
+            color: #d8dfed;
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .security-note span {
+            color: #66718b;
+            font-size: 10px;
+        }
+
+        .error-message {
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background: rgba(255, 70, 90, 0.08);
+            border: 1px solid rgba(255, 70, 90, 0.2);
+            color: #ff8d9c;
+            font-size: 13px;
+        }
+
+        .success-message {
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background: rgba(30, 210, 130, 0.08);
+            border: 1px solid rgba(30, 210, 130, 0.2);
+            color: #62e3a5;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+
+            .signup-container {
+                grid-template-columns: 1fr;
+            }
+
+            .left-section {
+                padding: 45px 35px;
+            }
+
+            .left-section h1 {
+                font-size: 40px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .right-section {
+                padding: 45px 30px;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .page {
+                padding: 15px;
+            }
+
+            .signup-container {
+                border-radius: 18px;
+            }
+
+            .left-section {
+                padding: 35px 25px;
+            }
+
+            .right-section {
+                padding: 35px 25px;
+            }
+
+            .left-section h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="signup-container">
+
+        <!-- ================================================= -->
+        <!-- LEFT SECTION -->
+        <!-- ================================================= -->
+
+        <section class="left-section">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+
+                <div>
+                    <div class="brand-name">
+                        FraudShield <span>AI</span>
+                    </div>
+
+                    <div class="brand-subtitle">
+                        Intelligent Banking Security
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="status">
+                <span class="status-dot"></span>
+                AI Protection System Active
+            </div>
+
+
+            <h1>
+                Start your
+                <span class="gradient-text">
+                    secure journey.
+                </span>
+            </h1>
+
+
+            <p class="description">
+                Create your FraudShield AI account and access
+                intelligent transaction monitoring, fraud detection,
+                risk analysis and security insights.
+            </p>
+
+
+            <div class="features">
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-robot"></i>
+                    </div>
+
+                    <div class="feature-title">
+                        AI Fraud Detection
+                    </div>
+
+                    <div class="feature-text">
+                        Machine-learning powered transaction analysis.
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+
+                    <div class="feature-title">
+                        Risk Intelligence
+                    </div>
+
+                    <div class="feature-text">
+                        Smart risk scoring for every transaction.
+                    </div>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-bell-fill"></i>
+                    </div>
+
+                    <div class="feature-title">
+                        Instant Alerts
+                    </div>
+
+                    <div class="feature-text">
+                        Identify suspicious activity quickly.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================= -->
+        <!-- RIGHT SECTION -->
+        <!-- ================================================= -->
+
+        <section class="right-section">
+
+            <div class="signup-card">
+
+                <div class="signup-icon">
+                    <i class="bi bi-person-plus-fill"></i>
+                </div>
+
+
+                <h2>
+                    Create account
+                </h2>
+
+                <p>
+                    Sign up to access your FraudShield AI
+                    security dashboard.
+                </p>
+
+
+                {% if error %}
+
+                <div class="error-message">
+                    <i class="bi bi-exclamation-circle"></i>
+                    {{ error }}
+                </div>
+
+                {% endif %}
+
+
+                {% if success %}
+
+                <div class="success-message">
+                    <i class="bi bi-check-circle"></i>
+                    {{ success }}
+                </div>
+
+                {% endif %}
+
+
+                <form
+                    action="{{ url_for('signup') }}"
+                    method="POST"
+                >
+
+                    <!-- USERNAME -->
+
+                    <label class="form-label">
+                        Username
+                    </label>
+
+                    <div class="input-group-custom">
+
+                        <i class="bi bi-person input-icon"></i>
+
+                        <input
+                            type="text"
+                            name="username"
+                            class="form-control"
+                            placeholder="Create your username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <label class="form-label">
+                        Email
+                    </label>
+
+                    <div class="input-group-custom">
+
+                        <i class="bi bi-envelope input-icon"></i>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <label class="form-label">
+                        Password
+                    </label>
+
+                    <div class="input-group-custom">
+
+                        <i class="bi bi-lock input-icon"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            required
+                            minlength="6"
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('password', 'passwordIcon')"
+                        >
+                            <i
+                                id="passwordIcon"
+                                class="bi bi-eye"
+                            ></i>
+                        </button>
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <label class="form-label">
+                        Confirm Password
+                    </label>
+
+                    <div class="input-group-custom">
+
+                        <i class="bi bi-shield-check input-icon"></i>
+
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            class="form-control"
+                            placeholder="Confirm your password"
+                            autocomplete="new-password"
+                            required
+                            minlength="6"
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            onclick="togglePassword('confirm_password', 'confirmPasswordIcon')"
+                        >
+                            <i
+                                id="confirmPasswordIcon"
+                                class="bi bi-eye"
+                            ></i>
+                        </button>
+
+                    </div>
+
+
+                    <!-- TERMS -->
+
+                    <div class="terms">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            name="terms"
+                            required
+                        >
+
+                        <label for="terms">
+                            I agree to use FraudShield AI for
+                            authorized security and transaction
+                            monitoring purposes.
+                        </label>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+
+                    <button
+                        type="submit"
+                        class="signup-button"
+                    >
+                        Create FraudShield Account
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+
+                </form>
+
+
+                <!-- LOGIN -->
+
+                <div class="login-link">
+
+                    Already have an account?
+
+                    <a href="{{ url_for('login') }}">
+                        Sign in
+                    </a>
+
+                </div>
+
+
+                <!-- SECURITY -->
+
+                <div class="security-note">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <div>
+
+                        <strong>
+                            Secure Account Creation
+                        </strong>
+
+                        <span>
+                            Your account credentials are protected
+                            by FraudShield AI.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function togglePassword(
+        inputId,
+        iconId
+    ) {
+
+        const input =
+            document.getElementById(inputId);
+
+        const icon =
+            document.getElementById(iconId);
+
+        if (input.type === "password") {
+
+            input.type = "text";
+
+            icon.classList.remove(
+                "bi-eye"
+            );
+
+            icon.classList.add(
+                "bi-eye-slash"
+            );
+
+        } else {
+
+            input.type = "password";
+
+            icon.classList.remove(
+                "bi-eye-slash"
+            );
+
+            icon.classList.add(
+                "bi-eye"
+            );
+
+        }
+
+    }
+
+
+    document.querySelector("form")
+        .addEventListener(
+            "submit",
+            function(event) {
+
+                const password =
+                    document.getElementById(
+                        "password"
+                    ).value;
+
+                const confirmPassword =
+                    document.getElementById(
+                        "confirm_password"
+                    ).value;
+
+                if (password !== confirmPassword) {
+
+                    event.preventDefault();
+
+                    alert(
+                        "Passwords do not match."
+                    );
+
+                }
+
+            }
+        );
+
+</script>
+
+</body>
+</html>
